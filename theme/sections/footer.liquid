@@ -1,0 +1,179 @@
+<!-- OUFA Custom Theme: Footer Section -->
+<footer class="oufa-footer" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-footer-grid">
+      <!-- Col 1: Brand & Morning Promise -->
+      <div class="oufa-footer-col oufa-footer-brand-col">
+        <a href="/" class="oufa-footer-logo-link">
+          {% if logo and logo != "" %}
+            <img src="{{ logo }}" alt="{{ store_name | default: 'OUFA' }}" class="oufa-footer-logo-img" />
+          {% else %}
+            <span class="oufa-brand-wordmark oufa-brand-wordmark-light">{{ theme_data.logo_wordmark | default: "OUFA" }}</span>
+          {% endif %}
+        </a>
+        <p class="oufa-footer-tagline">{{ theme_data.brand_tagline | default: "Ur day starts here • Zagazig, Egypt" }}</p>
+        <p class="oufa-footer-desc">بوكسات فطار متكاملة بالطلب المسبق في الزقازيق. خامات فريش وتغليف راقي بشريطة صفرا يوصلك الصبح أول اليوم.</p>
+
+        <!-- Social Channels -->
+        <div class="oufa-footer-social">
+          {% assign ig_url = theme_data.instagram_url | default: "https://www.instagram.com/oufa.89" %}
+          {% if ig_url != blank %}
+            <a href="{{ ig_url }}" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Instagram">
+              <span>إنستجرام</span>
+            </a>
+          {% endif %}
+
+          {% assign tt_url = theme_data.tiktok_url | default: "https://www.tiktok.com/@oufa372" %}
+          {% if tt_url != blank %}
+            <a href="{{ tt_url }}" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="TikTok">
+              <span>تيك توك</span>
+            </a>
+          {% endif %}
+
+          {% assign fb_url = theme_data.facebook_url | default: "https://www.facebook.com/share/1FP7gQP9gK/" %}
+          {% if fb_url != blank %}
+            <a href="{{ fb_url }}" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Facebook">
+              <span>فيسبوك</span>
+            </a>
+          {% endif %}
+
+          {% assign lt_url = theme_data.linktree_url | default: "https://linktr.ee/OUFAaaa" %}
+          {% if lt_url != blank %}
+            <a href="{{ lt_url }}" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Linktree">
+              <span>Linktree</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Col 2: Operating & Delivery Notice -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">مواعيد وتفاصيل الخدمة</h3>
+        <ul class="oufa-footer-list">
+          <li>
+            <span class="oufa-list-icon">⏰</span>
+            <div>
+              <strong>مواعيد فتح الحجز:</strong>
+              <p>{{ theme_data.order_window_text | default: "يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم" }}</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">🛵</span>
+            <div>
+              <strong>التوصيل الصباحي:</strong>
+              <p>{{ theme_data.delivery_hours | default: "من 7:00 ص إلى 8:00 ص" }} ({{ theme_data.delivery_area | default: "داخل الزقازيق بالكامل" }})</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">💵</span>
+            <div>
+              <strong>مصاريف التوصيل:</strong>
+              <p>{{ theme_data.delivery_fees | default: "من 20 لـ 40 ج.م حسب منطقتك" }}</p>
+            </div>
+          </li>
+          {% if theme_data.self_pickup_enabled %}
+            <li>
+              <span class="oufa-list-icon">📍</span>
+              <div>
+                <strong>الاستلام الذاتي:</strong>
+                <p>{{ theme_data.self_pickup_text }}</p>
+              </div>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Col 3: Deposit & Quick Contact -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">الديبوزيت والتأكيد</h3>
+        <p class="oufa-footer-text">الحجز بيتأكد بتحويل ديبوزيت {{ theme_data.deposit_percent | default: 30 }}% على محفظة فودافون كاش:</p>
+        
+        <div class="oufa-footer-cash-box">
+          <span class="oufa-cash-label">رقم فودافون كاش:</span>
+          <div class="oufa-cash-row">
+            <span class="oufa-cash-num" id="footer-vc-num" dir="ltr">{{ theme_data.vodafone_cash_number | default: "01019463070" }}</span>
+            <button
+              type="button"
+              class="oufa-copy-btn"
+              data-copy-target="#footer-vc-num"
+              aria-label="نسخ رقم فودافون كاش"
+            >
+              نسخ
+            </button>
+          </div>
+        </div>
+
+        {% assign whatsapp_clean = theme_data.whatsapp_number | default: "201276782506" | remove: "+" | remove: " " %}
+        <div class="oufa-footer-wa-wrap">
+          <a
+            href="https://wa.me/{{ whatsapp_clean }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oufa-btn oufa-btn-whatsapp oufa-btn-sm"
+          >
+            <span>خدمة العملاء على واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 4: Newsletter Subscription (Valid Event footer-subscribe) -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">{{ subscribe_label | default: "عروض الصباح والإضافات الجديدة" }}</h3>
+        <p class="oufa-footer-text">سجّل إيميلك عشان يوصلك منيو الأسبوع وبوكسات المناسبات الصباحية.</p>
+
+        <form
+          class="oufa-subscribe-form"
+          novalidate
+          onsubmit="
+            event.preventDefault();
+            if (!this.checkValidity()) {
+              this.reportValidity();
+              return;
+            }
+            var input = this.elements.email;
+            var email = input && input.value ? String(input.value).trim() : '';
+            this.dispatchEvent(new CustomEvent('footer-subscribe', {
+              bubbles: true,
+              detail: { email: email }
+            }));
+            this.reset();
+            var successMsg = this.querySelector('.oufa-subscribe-success');
+            if (successMsg) successMsg.removeAttribute('hidden');
+          "
+        >
+          <div class="oufa-subscribe-input-wrap">
+            <input
+              type="email"
+              name="email"
+              placeholder="{{ email_placeholder | default: 'اكتب إيميلك هنا...' }}"
+              autocomplete="email"
+              inputmode="email"
+              maxlength="254"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="برجاء إدخال بريد إلكتروني صحيح"
+              required
+              aria-required="true"
+              class="oufa-subscribe-input"
+            />
+            <button type="submit" class="oufa-btn oufa-btn-primary oufa-subscribe-btn">
+              اشتراك
+            </button>
+          </div>
+          <p class="oufa-subscribe-success" hidden>شكراً لاشتراكك! هيوصلك كل جديد أولاً بأول ✨</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Copyright & English LTR Footer Rule -->
+    <div class="oufa-footer-bottom" dir="ltr">
+      <div class="oufa-footer-bottom-inner">
+        <p class="oufa-copyright">
+          &copy; {{ year | default: "2026" }} OUFA Breakfast Meals. All rights reserved. Zagazig, Egypt.
+        </p>
+        {% if show_powered %}
+          <p class="oufa-powered">Powered by Easy Orders</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>

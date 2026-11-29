@@ -1,0 +1,9 @@
+<!-- OUFA Custom Theme: Blog Header Section -->
+<header class="oufa-blog-heading" dir="rtl">
+  <div class="oufa-container">
+    <h1 class="oufa-blog-title">{{ latest_news | default: "أحدث المقالات وأخبار أوفا" }}</h1>
+    {% if latest_news_subtitle != blank %}
+      <p class="oufa-blog-subtitle">{{ latest_news_subtitle }}</p>
+    {% endif %}
+  </div>
+</header>

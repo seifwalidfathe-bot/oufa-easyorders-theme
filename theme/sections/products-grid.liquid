@@ -1,0 +1,95 @@
+<!-- OUFA Custom Theme: Collection Products Grid -->
+<section class="oufa-section oufa-products-grid-page" dir="rtl">
+  <div class="oufa-container">
+    {% if section_title %}
+      <div class="oufa-section-header">
+        <h1 class="oufa-section-title">{{ section_title }}</h1>
+        {% if category and category.name %}
+          <p class="oufa-section-subtitle">منيو بوكسات الفطار الطازجة داخل الزقازيق بالطلب المسبق.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="oufa-products-grid">
+      {% for product in products %}
+        <div class="oufa-product-card-wrap">
+          <a href="/products/{{ product.slug }}" class="oufa-product-card">
+            <!-- Media Container -->
+            <div class="oufa-card-media">
+              {% if product.thumb and product.thumb != "" %}
+                <img
+                  src="{{ product.thumb }}"
+                  alt="{{ product.name }}"
+                  class="oufa-card-img"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              {% else %}
+                <div class="oufa-img-placeholder" aria-label="بوكس فطار OUFA">
+                  <div class="oufa-placeholder-kraft-box">
+                    <div class="oufa-placeholder-ribbon" aria-hidden="true"></div>
+                    <div class="oufa-placeholder-sticker">
+                      <span class="oufa-placeholder-text">OUFA</span>
+                    </div>
+                  </div>
+                  <span class="oufa-placeholder-badge">صورة البوكس قريباً</span>
+                </div>
+              {% endif %}
+
+              <!-- Sale / Custom Badge -->
+              {% if product.sale_price and product.sale_price < product.price %}
+                <span class="oufa-card-badge oufa-badge-sale">
+                  وفر {{ product.price | minus: product.sale_price }} {{ currency }}
+                </span>
+              {% elsif product.product_theme_data.custom_badge_title != blank %}
+                <span class="oufa-card-badge oufa-badge-primary">
+                  {{ product.product_theme_data.custom_badge_title }}
+                </span>
+              {% endif %}
+
+              <!-- Round Add Button (Min 44x44px touch target) -->
+              <button
+                type="button"
+                class="oufa-round-add-btn"
+                aria-label="أضف {{ product.name }} للسلة"
+                onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'{{ product.id }}'}}));"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="oufa-card-body">
+              <h2 class="oufa-card-title">{{ product.name }}</h2>
+
+              {% if product.product_theme_data.box_inclusions != blank %}
+                <p class="oufa-card-desc">{{ product.product_theme_data.box_inclusions }}</p>
+              {% elsif product.description != blank %}
+                <p class="oufa-card-desc">{{ product.description | strip_html | truncate: 90 }}</p>
+              {% else %}
+                <p class="oufa-card-desc">ساندوتشات لوكس فريش + فاكهة اليوم + درينك من اختيارك</p>
+              {% endif %}
+
+              <!-- Pricing Row -->
+              <div class="oufa-card-price-row">
+                <div class="oufa-price-box">
+                  {% if product.sale_price and product.sale_price < product.price %}
+                    <span class="oufa-price-current">{{ product.sale_price }} {{ currency }}</span>
+                    <span class="oufa-price-old">{{ product.price }} {{ currency }}</span>
+                  {% else %}
+                    <span class="oufa-price-current">{{ product.price }} {{ currency }}</span>
+                  {% endif %}
+                </div>
+                <span class="oufa-card-action-hint">تفاصيل وتخصيص ←</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

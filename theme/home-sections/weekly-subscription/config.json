@@ -1,0 +1,78 @@
+{
+  "icon": "https://files.easy-orders.net/1778107568557501919.png",
+  "label": "الاشتراك الأسبوعي (6 بوكسات)",
+  "section_schema": [
+    {
+      "name": "badge",
+      "type": "string",
+      "default": "توفير يومي • 6 بوكسات في الأسبوع",
+      "description": "شارة أعلى العنوان"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "اشتراك فطار OUFA الأسبوعي",
+      "description": "عنوان قسم الاشتراك"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "ادفع مرة واحدة مقدماً للأسبوع، ونوّع في فطارك كل يوم براحتك لحد 9 بالليل قبل التسليم.",
+      "description": "الوصف التوضيحي"
+    },
+    {
+      "name": "ogs_sub_price",
+      "type": "number",
+      "default": 88,
+      "description": "سعر باكدج الـ OG's في الاشتراك (ج.م / اليوم)"
+    },
+    {
+      "name": "ogs_reg_price",
+      "type": "number",
+      "default": 95,
+      "description": "سعر باكدج الـ OG's الفردي العادي (ج.م)"
+    },
+    {
+      "name": "kido_sub_price",
+      "type": "number",
+      "default": 120,
+      "description": "سعر بوكس الـ Kido في الاشتراك (ج.م / اليوم)"
+    },
+    {
+      "name": "kido_reg_price",
+      "type": "number",
+      "default": 130,
+      "description": "سعر بوكس الـ Kido الفردي العادي (ج.م)"
+    },
+    {
+      "name": "toasty_sub_price",
+      "type": "number",
+      "default": 168,
+      "description": "سعر بوكس الـ Toasty في الاشتراك (ج.م / اليوم)"
+    },
+    {
+      "name": "toasty_reg_price",
+      "type": "number",
+      "default": 180,
+      "description": "سعر بوكس الـ Toasty الفردي العادي (ج.م)"
+    },
+    {
+      "name": "standard_sub_price",
+      "type": "number",
+      "default": 170,
+      "description": "سعر بوكس OUFA Standard في الاشتراك (ج.م / اليوم)"
+    },
+    {
+      "name": "standard_reg_price",
+      "type": "number",
+      "default": 180,
+      "description": "سعر بوكس OUFA Standard الفردي العادي (ج.م)"
+    },
+    {
+      "name": "whatsapp_cta_text",
+      "type": "string",
+      "default": "اشترك في باقة الأسبوع على واتساب",
+      "description": "نص زرار الواتساب"
+    }
+  ]
+}

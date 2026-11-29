@@ -1,0 +1,48 @@
+<!-- OUFA Custom Theme: Customer Reviews Section -->
+<section class="oufa-section oufa-reviews-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-reviews-header">
+      <div class="oufa-reviews-titles">
+        <h2 class="oufa-section-title">{{ t_users_reviews | default: "آراء وتجارب العملاء" }}</h2>
+        {% if reviews_count > 0 %}
+          <span class="oufa-reviews-rating-summary">
+            ⭐ {{ average_rating_display }} ({{ reviews_count }} {{ t_reviews | default: "تقييم" }})
+          </span>
+        {% endif %}
+      </div>
+
+      <button type="button" class="oufa-btn oufa-btn-outline" data-review-open>
+        {{ t_share_your_review | default: "اكتب تقييمك للبوكس" }}
+      </button>
+    </div>
+
+    {% if reviews.size > 0 %}
+      <div class="oufa-reviews-grid">
+        {% for review in reviews %}
+          <div class="oufa-review-card">
+            <div class="oufa-review-stars" aria-label="{{ review.rating }} من 5">
+              {% for i in (1..5) %}
+                {% if i <= review.rating %}
+                  <span class="oufa-star oufa-star-filled">★</span>
+                {% else %}
+                  <span class="oufa-star oufa-star-empty">☆</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% if review.user_name and review.user_name != "" %}
+              <h3 class="oufa-review-author">{{ review.user_name }}</h3>
+            {% endif %}
+            <p class="oufa-review-comment">{{ review.comment }}</p>
+            {% if review.image and review.image != "" %}
+              <img src="{{ review.image }}" alt="{{ review.user_name }}" loading="lazy" class="oufa-review-img" width="100" height="100" />
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="oufa-reviews-empty">
+        <p class="oufa-empty-text">{{ t_no_reviews | default: "لا توجد تقييمات منشورة حتى الآن. جربت فطار OUFA؟ شاركنا رأيك!" }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

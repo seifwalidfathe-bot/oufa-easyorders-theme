@@ -1,0 +1,35 @@
+<!-- OUFA Custom Theme: Blog Grid Section -->
+<section class="oufa-blog-grid-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-blog-grid">
+      {% for post in posts %}
+        <article class="oufa-blog-card">
+          <a href="{{ post.url }}" class="oufa-blog-card-link">
+            {% if post.cover_image != blank %}
+              <div class="oufa-blog-card-media">
+                <img
+                  src="{{ post.cover_image }}"
+                  alt="{{ post.title }}"
+                  width="400"
+                  height="250"
+                  loading="lazy"
+                  class="oufa-blog-card-img"
+                />
+              </div>
+            {% endif %}
+            <div class="oufa-blog-card-body">
+              <p class="oufa-blog-meta">
+                {% if post.formatted_date != blank %}<span>{{ post.formatted_date }}</span>{% endif %}
+                {% if post.category != blank %}<span> • {{ post.category }}</span>{% endif %}
+              </p>
+              <h3 class="oufa-blog-card-title">{{ post.title }}</h3>
+              {% if post.excerpt != blank %}
+                <p class="oufa-blog-excerpt">{{ post.excerpt }}</p>
+              {% endif %}
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

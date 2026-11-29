@@ -1,0 +1,170 @@
+<!-- OUFA Custom Theme: Thank-You & Vodafone Cash Deposit Section -->
+<div class="oufa-thanks-section" dir="rtl">
+  <div class="oufa-container oufa-thanks-container">
+    <div class="oufa-thanks-card">
+      <!-- Success Icon & Header -->
+      <div class="oufa-thanks-icon-wrap" aria-hidden="true">
+        <div class="oufa-thanks-sun-icon">☀️</div>
+      </div>
+
+      <h1 class="oufa-thanks-title">{{ thanks_title | default: "شكراً لطلبك من OUFA! 🎉" }}</h1>
+      <p class="oufa-thanks-subtitle">{{ thanks_message | default: "أوردرك اتسجل عندنا بنجاح، وخطوة واحدة بس باقية لتأكيد الحجز الصباحي." }}</p>
+
+      {% if phone_message and phone_message != "" %}
+        <p class="oufa-thanks-phone">{{ phone_message }}</p>
+      {% endif %}
+
+      <!-- Critical Payment & Deposit Banner (Manual Deposit Notice) -->
+      <div class="oufa-deposit-alert-box">
+        <div class="oufa-deposit-alert-badge">
+          <span>⚠️ تنبيه هام بخصوص الدفع</span>
+        </div>
+        <p class="oufa-deposit-alert-text">
+          <strong>الدفع لم يتم على الموقع.</strong> خدمة OUFA تعمل بنظام الديبوزيت المسبق لتجهيز البوكسات فريش. يُرجى تحويل الديبوزيت (30% من الحساب) عبر فودافون كاش، والباقي يُدفع كاش لمندوب التوصيل عند الاستلام.
+        </p>
+      </div>
+
+      <!-- Vodafone Cash Transfer Card -->
+      <div class="oufa-cash-instructions-card">
+        <h2 class="oufa-cash-card-title">
+          <span class="oufa-cash-icon">📱</span>
+          <span>بيانات تحويل فودافون كاش</span>
+        </h2>
+
+        <!-- Number & Quick Copy Button -->
+        <div class="oufa-cash-field">
+          <span class="oufa-cash-field-label">رقم المحفظة للتحويل:</span>
+          <div class="oufa-cash-field-row">
+            <span class="oufa-copyable-val" id="thanks-vc-num" dir="ltr">{{ theme_data.vodafone_cash_number | default: "01019463070" }}</span>
+            <button
+              type="button"
+              class="oufa-btn oufa-btn-copy"
+              data-copy-target="#thanks-vc-num"
+              aria-label="نسخ رقم فودافون كاش"
+            >
+              نسخ الرقم 📋
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional QR Code (Rendered ONLY if uploaded) -->
+        {% if theme_data.vodafone_cash_qr != blank %}
+          <div class="oufa-cash-qr-wrap">
+            <span class="oufa-qr-label">أو امسح كود الـ QR مباشرة من تطبيق أنا فودافون:</span>
+            <img src="{{ theme_data.vodafone_cash_qr }}" alt="كود QR فودافون كاش" class="oufa-cash-qr-img" width="180" height="180" />
+          </div>
+        {% endif %}
+
+        <!-- Optional InstaPay (Hidden completely when empty) -->
+        {% if theme_data.instapay_handle != blank %}
+          <div class="oufa-instapay-box">
+            <span class="oufa-cash-field-label">حساب إنستاباي (InstaPay):</span>
+            <div class="oufa-cash-field-row">
+              <span class="oufa-copyable-val" id="thanks-ip-handle" dir="ltr">{{ theme_data.instapay_handle }}</span>
+              <button
+                type="button"
+                class="oufa-btn oufa-btn-copy"
+                data-copy-target="#thanks-ip-handle"
+                aria-label="نسخ عنوان إنستاباي"
+              >
+                نسخ العنوان 📋
+              </button>
+            </div>
+            {% if theme_data.instapay_qr != blank %}
+              <div class="oufa-cash-qr-wrap">
+                <img src="{{ theme_data.instapay_qr }}" alt="كود QR إنستاباي" class="oufa-cash-qr-img" width="180" height="180" />
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <!-- Deposit Calculation Display -->
+        <div class="oufa-deposit-calc-card" id="oufa-deposit-calc" data-deposit-pct="{{ theme_data.deposit_percent | default: 30 }}">
+          <div class="oufa-calc-row">
+            <span class="oufa-calc-label">نسبة الديبوزيت المطلوبة:</span>
+            <span class="oufa-calc-val"><strong>{{ theme_data.deposit_percent | default: 30 }}%</strong> من إجمالي الأوردر</span>
+          </div>
+
+          <!-- Dynamic deposit values computed by Liquid (if order in scope) or JS -->
+          {% if order and order.total_cost %}
+            {% assign dep_pct = theme_data.deposit_percent | default: 30 %}
+            {% assign min_dep = order.total_cost | times: dep_pct | plus: 99 | divided_by: 100 %}
+            {% assign remaining = order.total_cost | minus: min_dep %}
+            <div class="oufa-calc-breakdown">
+              <div class="oufa-calc-pill oufa-calc-pill-deposit">
+                <span>المطلوب تحويله ديبوزيت:</span>
+                <strong>{{ min_dep }} {{ currency | default: "ج.م" }}</strong>
+              </div>
+              <div class="oufa-calc-pill oufa-calc-pill-remaining">
+                <span>المتبقي عند الاستلام:</span>
+                <strong>{{ remaining }} {{ currency | default: "ج.م" }}</strong>
+              </div>
+            </div>
+          {% else %}
+            <!-- Client-side script dynamic calculation target -->
+            <div class="oufa-calc-breakdown oufa-client-calc-wrap" id="oufa-dynamic-deposit-wrap" style="display:none;">
+              <div class="oufa-calc-pill oufa-calc-pill-deposit">
+                <span>المطلوب تحويله ديبوزيت (30%):</span>
+                <strong id="oufa-dynamic-deposit-amt">-- ج.م</strong>
+              </div>
+              <div class="oufa-calc-pill oufa-calc-pill-remaining">
+                <span>المتبقي عند الاستلام:</span>
+                <strong id="oufa-dynamic-remaining-amt">-- ج.م</strong>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- WhatsApp Pre-filled Confirmation Button -->
+        {% assign whatsapp_clean = theme_data.whatsapp_number | default: "201276782506" | remove: "+" | remove: " " %}
+        {% assign default_msg = theme_data.whatsapp_deposit_msg | default: "سلام عليكم OUFA، عملت أوردر من الموقع وبحول الديبوزيت على فودافون كاش." %}
+        {% if order and order.total_cost %}
+          {% assign dynamic_wa_msg = "سلام عليكم OUFA، عملت أوردر بقيمة " | append: order.total_cost | append: " ج.م باسم (" | append: order.full_name | append: ") وبحول ديبوزيت " | append: min_dep | append: " ج.م لتأكيد الحجز." %}
+          {% assign final_wa_msg = dynamic_wa_msg | url_encode %}
+        {% else %}
+          {% assign final_wa_msg = default_msg | url_encode %}
+        {% endif %}
+
+        <div class="oufa-thanks-wa-action">
+          <p class="oufa-wa-instruction">بعد التحويل، اضغط الزرار ده وابعت لنا سكرين شوت العملية لتأكيد الحجز الصباحي:</p>
+          <a
+            href="https://wa.me/{{ whatsapp_clean }}?text={{ final_wa_msg }}"
+            id="oufa-thanks-wa-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oufa-btn oufa-btn-whatsapp oufa-btn-lg oufa-btn-full"
+          >
+            <svg class="oufa-btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span>إرسال سكرين شوت التحويل على واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Custom HTML Content (if configured by merchant) -->
+      {% if content and content != "" %}
+        <div class="oufa-thanks-custom-html">
+          {{ content | raw }}
+        </div>
+      {% endif %}
+
+      <!-- Go Home Button (Dispatches 'go-home' event) -->
+      {% if show_home_button %}
+        <div class="oufa-thanks-home-wrap">
+          <button
+            type="button"
+            class="oufa-btn oufa-btn-outline oufa-btn-lg"
+            onclick="this.dispatchEvent(new CustomEvent('go-home', { bubbles: true }));"
+          >
+            {{ go_home_text | default: "العودة للرئيسية" }}
+          </button>
+        </div>
+      {% endif %}
+
+      {% if offers_text and offers_text != "" %}
+        <p class="oufa-thanks-offers">{{ offers_text }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

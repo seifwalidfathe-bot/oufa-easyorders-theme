@@ -1,0 +1,119 @@
+<section class="oufa-section oufa-subscription-section" id="oufa-subscription" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-section-header">
+      {% if section_data.badge != blank %}
+        <span class="oufa-badge oufa-badge-gold">{{ section_data.badge }}</span>
+      {% endif %}
+      <h2 class="oufa-section-title">{{ section_data.title | default: "اشتراك فطار OUFA الأسبوعي" }}</h2>
+      {% if section_data.subtitle != blank %}
+        <p class="oufa-section-subtitle">{{ section_data.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Boxes Pricing Grid in Subscription -->
+    <div class="oufa-sub-grid">
+      <!-- OG's -->
+      <div class="oufa-sub-card">
+        <div class="oufa-sub-card-header">
+          <span class="oufa-sub-card-tag">الأوفر للأسبوع</span>
+          <h3 class="oufa-sub-box-title">باكدج الـ OG's</h3>
+        </div>
+        <div class="oufa-sub-price-wrap">
+          <span class="oufa-sub-price-num">{{ section_data.ogs_sub_price | default: 88 }}</span>
+          <span class="oufa-sub-price-unit">ج.م / اليوم</span>
+        </div>
+        <div class="oufa-sub-meta">
+          <span class="oufa-sub-total">إجمالي الأسبوع (6 بوكسات): {{ section_data.ogs_sub_price | default: 88 | times: 6 }} ج.م</span>
+          <span class="oufa-sub-savings">بدلاً من {{ section_data.ogs_reg_price | default: 95 | times: 6 }} ج.م</span>
+        </div>
+      </div>
+
+      <!-- Kido -->
+      <div class="oufa-sub-card">
+        <div class="oufa-sub-card-header">
+          <span class="oufa-sub-card-tag">للأطفال والمدارس</span>
+          <h3 class="oufa-sub-box-title">بوكس الـ Kido</h3>
+        </div>
+        <div class="oufa-sub-price-wrap">
+          <span class="oufa-sub-price-num">{{ section_data.kido_sub_price | default: 120 }}</span>
+          <span class="oufa-sub-price-unit">ج.م / اليوم</span>
+        </div>
+        <div class="oufa-sub-meta">
+          <span class="oufa-sub-total">إجمالي الأسبوع (6 بوكسات): {{ section_data.kido_sub_price | default: 120 | times: 6 }} ج.م</span>
+          <span class="oufa-sub-savings">بدلاً من {{ section_data.kido_reg_price | default: 130 | times: 6 }} ج.م</span>
+        </div>
+      </div>
+
+      <!-- Toasty -->
+      <div class="oufa-sub-card">
+        <div class="oufa-sub-card-header">
+          <span class="oufa-sub-card-tag">ميكس التوست</span>
+          <h3 class="oufa-sub-box-title">بوكس الـ Toasty</h3>
+        </div>
+        <div class="oufa-sub-price-wrap">
+          <span class="oufa-sub-price-num">{{ section_data.toasty_sub_price | default: 168 }}</span>
+          <span class="oufa-sub-price-unit">ج.م / اليوم</span>
+        </div>
+        <div class="oufa-sub-meta">
+          <span class="oufa-sub-total">إجمالي الأسبوع (6 بوكسات): {{ section_data.toasty_sub_price | default: 168 | times: 6 }} ج.م</span>
+          <span class="oufa-sub-savings">بدلاً من {{ section_data.toasty_reg_price | default: 180 | times: 6 }} ج.م</span>
+        </div>
+      </div>
+
+      <!-- Standard -->
+      <div class="oufa-sub-card">
+        <div class="oufa-sub-card-header">
+          <span class="oufa-sub-card-tag">كرواسون لوكس</span>
+          <h3 class="oufa-sub-box-title">بوكس OUFA Standard</h3>
+        </div>
+        <div class="oufa-sub-price-wrap">
+          <span class="oufa-sub-price-num">{{ section_data.standard_sub_price | default: 170 }}</span>
+          <span class="oufa-sub-price-unit">ج.م / اليوم</span>
+        </div>
+        <div class="oufa-sub-meta">
+          <span class="oufa-sub-total">إجمالي الأسبوع (6 بوكسات): {{ section_data.standard_sub_price | default: 170 | times: 6 }} ج.م</span>
+          <span class="oufa-sub-savings">بدلاً من {{ section_data.standard_reg_price | default: 180 | times: 6 }} ج.م</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible 8 Rules -->
+    <div class="oufa-rules-accordion">
+      <details class="oufa-details">
+        <summary class="oufa-summary">
+          <span class="oufa-summary-title">قواعد وشروط الاشتراك الـ 8 (اضغط لعرض التفاصيل)</span>
+          <span class="oufa-summary-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="oufa-rules-list">
+          <ol class="oufa-ordered-rules">
+            <li><strong>الاشتراك 6 بوكسات في الأسبوع:</strong> والدفع كله مقدماً قبل أول يوم استلام.</li>
+            <li><strong>حرية الاختيار اليومي:</strong> تقدر تختار أي بوكس كل يوم، وتبدّل بين البوكسات لحد 9 بالليل قبل يوم التسليم.</li>
+            <li><strong>مرونة فروق الأسعار:</strong> لو بدّلت لبوكس أغلى بتدفع الفرق، ولو لأرخص الفرق بيتحفظ لك كرصيد للأسبوع اللي بعده.</li>
+            <li><strong>إضافة الآيس موكا:</strong> الآيس موكا +10 جنيه عن كل يوم بتختاره.</li>
+            <li><strong>توفير الاستغناء:</strong> لو شلت الدرينك بتوفر 15 جنيه، ولو شلت الديزيرت بتوفر 15 جنيه (في بوكسات Kido و Standard بس).</li>
+            <li><strong>ترحيل الأيام المعتذرة:</strong> لو مش هتستلم يوم، بلّغنا لحد 9 بالليل قبله، واليوم بيترحل لأي يوم تاني في نفس الأسبوع.</li>
+            <li><strong>تثبيت السعر أسبوعياً:</strong> سعر الاشتراك ثابت طول الأسبوع اللي تم دفعه، وممكن يتغير في الأسبوع الجديد مع إبلاغ العميل مسبقاً.</li>
+            <li><strong>التوصيل اليومي داخل الزقازيق:</strong> التوصيل بمصاريفه اليومية (من 20 لـ 40 ج.م حسب منطقتك) والتسليم من 7:00 ص إلى 8:00 ص.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- WhatsApp CTA -->
+    {% assign whatsapp_clean = theme_data.whatsapp_number | default: "201276782506" | remove: "+" | remove: " " %}
+    {% assign sub_prefill = theme_data.subscription_whatsapp_prefill | default: "سلام عليكم OUFA، حابب استفسر وأشترك في باقة الفطار الأسبوعية (6 بوكسات)." | url_encode %}
+    <div class="oufa-sub-cta-wrap">
+      <a
+        href="https://wa.me/{{ whatsapp_clean }}?text={{ sub_prefill }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="oufa-btn oufa-btn-primary oufa-btn-lg"
+      >
+        <svg class="oufa-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span>{{ section_data.whatsapp_cta_text | default: "اشترك في باقة الأسبوع على واتساب" }}</span>
+      </a>
+    </div>
+  </div>
+</section>

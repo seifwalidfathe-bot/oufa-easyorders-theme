@@ -1,0 +1,62 @@
+<!-- OUFA Custom Theme: List Products (Horizontal Carousel) -->
+<section class="oufa-section oufa-list-products-section" dir="rtl">
+  <div class="oufa-container">
+    {% if section_title %}
+      <div class="oufa-section-header">
+        <h2 class="oufa-section-title">{{ section_title }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="oufa-products-scroll-track">
+      {% for product in products %}
+        <div class="oufa-product-scroll-item">
+          <a href="/products/{{ product.slug }}" class="oufa-product-card">
+            <div class="oufa-card-media">
+              {% if product.thumb and product.thumb != "" %}
+                <img
+                  src="{{ product.thumb }}"
+                  alt="{{ product.name }}"
+                  class="oufa-card-img"
+                  loading="lazy"
+                  width="300"
+                  height="300"
+                />
+              {% else %}
+                <div class="oufa-img-placeholder" aria-label="بوكس فطار OUFA">
+                  <div class="oufa-placeholder-kraft-box">
+                    <div class="oufa-placeholder-ribbon" aria-hidden="true"></div>
+                    <div class="oufa-placeholder-sticker">
+                      <span class="oufa-placeholder-text">OUFA</span>
+                    </div>
+                  </div>
+                  <span class="oufa-placeholder-badge">صورة قريباً</span>
+                </div>
+              {% endif %}
+
+              <button
+                type="button"
+                class="oufa-round-add-btn"
+                aria-label="أضف {{ product.name }} للسلة"
+                onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'{{ product.id }}'}}));"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="oufa-card-body">
+              <h3 class="oufa-card-title">{{ product.name }}</h3>
+              <div class="oufa-card-price-row">
+                <div class="oufa-price-box">
+                  <span class="oufa-price-current">{{ product.price }} {{ currency }}</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

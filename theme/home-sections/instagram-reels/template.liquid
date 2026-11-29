@@ -1,0 +1,182 @@
+<section class="oufa-section oufa-instagram-reels-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-section-header">
+      {% if section_data.badge != blank %}
+        <span class="oufa-badge oufa-badge-primary">{{ section_data.badge }}</span>
+      {% endif %}
+      <h2 class="oufa-section-title">{{ section_data.title | default: "شوف بوكسات OUFA على الطبيعة" }}</h2>
+      {% if section_data.subtitle != blank %}
+        <p class="oufa-section-subtitle">{{ section_data.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    <div class="oufa-reels-grid">
+      <!-- Reel 1: هدية الصبح -->
+      <a href="https://www.instagram.com/p/DgNs3BkNb8I/" target="_blank" rel="noopener noreferrer" class="oufa-reel-card">
+        <div class="oufa-reel-media">
+          <div class="oufa-reel-placeholder">
+            <span class="oufa-reel-play-icon">▶</span>
+            <span class="oufa-reel-duration">0:30</span>
+          </div>
+          <span class="oufa-reel-tag">Reel • هدية الصبح</span>
+        </div>
+        <div class="oufa-reel-body">
+          <p class="oufa-reel-caption">متستخسرش تكون سبب في بداية يوم جميل لحد يعز عليك — Better Gift 🎀</p>
+          <span class="oufa-reel-cta">مشاهدة على إنستجرام ↗</span>
+        </div>
+      </a>
+
+      <!-- Reel 2: بوكس الكرواسون -->
+      <a href="https://www.instagram.com/p/DgI7FCDhbtJ/" target="_blank" rel="noopener noreferrer" class="oufa-reel-card">
+        <div class="oufa-reel-media">
+          <div class="oufa-reel-placeholder">
+            <span class="oufa-reel-play-icon">▶</span>
+            <span class="oufa-reel-duration">0:45</span>
+          </div>
+          <span class="oufa-reel-tag">Reel • 180 ج.م</span>
+        </div>
+        <div class="oufa-reel-body">
+          <p class="oufa-reel-caption">Meet OUFA's Standard Croissant Box • كرواسون محشي شيدر وتركي وجبنة كريمي 🥐</p>
+          <span class="oufa-reel-cta">مشاهدة على إنستجرام ↗</span>
+        </div>
+      </a>
+
+      <!-- Pinned Post 3: المنيو الرسمي -->
+      <a href="https://www.instagram.com/p/DgNlXxgCIQF/" target="_blank" rel="noopener noreferrer" class="oufa-reel-card">
+        <div class="oufa-reel-media">
+          <div class="oufa-reel-placeholder">
+            <span class="oufa-reel-play-icon">📌</span>
+            <span class="oufa-reel-duration">منيو</span>
+          </div>
+          <span class="oufa-reel-tag">Pinned • منيو OUFA</span>
+        </div>
+        <div class="oufa-reel-body">
+          <p class="oufa-reel-caption">منيو OUFA كامل بأسعار البوكسات وتفاصيل التخصيص والآيس موكا والفاكهة 📋</p>
+          <span class="oufa-reel-cta">مشاهدة على إنستجرام ↗</span>
+        </div>
+      </a>
+
+      <!-- Reel 4: الأكثر تفاعلاً -->
+      <a href="https://www.instagram.com/p/DgBHJsOBDZS/" target="_blank" rel="noopener noreferrer" class="oufa-reel-card">
+        <div class="oufa-reel-media">
+          <div class="oufa-reel-placeholder">
+            <span class="oufa-reel-play-icon">▶</span>
+            <span class="oufa-reel-duration">0:50</span>
+          </div>
+          <span class="oufa-reel-tag">Reel • الأكثر تفاعلاً</span>
+        </div>
+        <div class="oufa-reel-body">
+          <p class="oufa-reel-caption">تقدروا تطلبوا بوكس الفطار دلوقتي ومستنيين ريفيوهاتكم وتجاربكم في الزقازيق ☕</p>
+          <span class="oufa-reel-cta">مشاهدة على إنستجرام ↗</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="oufa-reels-footer">
+      <a href="https://www.instagram.com/{{ section_data.instagram_handle | default: 'oufa.89' }}/" target="_blank" rel="noopener noreferrer" class="oufa-btn oufa-btn-outline oufa-btn-lg">
+        <span>تابع @{{ section_data.instagram_handle | default: 'oufa.89' }} على إنستجرام</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .oufa-reels-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  @media (min-width: 768px) {
+    .oufa-reels-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .oufa-reel-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--oufa-surface-card, #FFFFFF);
+    border: 1px solid var(--oufa-border, rgba(62, 35, 40, 0.12));
+    border-radius: var(--oufa-radius-md, 14px);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .oufa-reel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(62, 35, 40, 0.08);
+  }
+  .oufa-reel-media {
+    position: relative;
+    aspect-ratio: 9 / 12;
+    background-color: var(--oufa-surface, #F9E8D6);
+    overflow: hidden;
+  }
+  .oufa-reel-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, #FFF9F2 0%, #F9E8D6 80%);
+    gap: 0.5rem;
+  }
+  .oufa-reel-play-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--oufa-primary, #B83B6E);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(184, 59, 110, 0.3);
+  }
+  .oufa-reel-duration {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--oufa-text-muted, #6A4B50);
+  }
+  .oufa-reel-tag {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background-color: rgba(62, 35, 40, 0.75);
+    color: #FFFFFF;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--oufa-radius-pill, 999px);
+  }
+  .oufa-reel-body {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .oufa-reel-caption {
+    font-size: 0.82rem;
+    color: var(--oufa-text, #3E2328);
+    line-height: 1.45;
+    margin: 0 0 0.5rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .oufa-reel-cta {
+    margin-top: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--oufa-primary, #B83B6E);
+  }
+  .oufa-reels-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+</style>

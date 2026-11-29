@@ -1,0 +1,173 @@
+<!-- OUFA Custom Theme: Order Invoice Section -->
+<div class="oufa-invoice-section" dir="rtl">
+  <div class="oufa-container oufa-invoice-container">
+    <div class="oufa-invoice-card">
+      <!-- Invoice Header -->
+      <div class="oufa-invoice-header">
+        <div class="oufa-invoice-brand">
+          {% if logo and logo != "" %}
+            <img src="{{ logo }}" alt="{{ store_name }}" class="oufa-invoice-logo" />
+          {% else %}
+            <span class="oufa-brand-wordmark">{{ store_name | default: "OUFA" }}</span>
+          {% endif %}
+          <span class="oufa-invoice-badge">{{ order.status_label | default: "تم تأكيد تسجيل الطلب" }}</span>
+        </div>
+
+        {% if tracking_link and tracking_link != "" %}
+          <button
+            type="button"
+            class="oufa-btn oufa-btn-copy oufa-invoice-track-btn"
+            title="{{ tracking_link }}"
+            onclick="this.dispatchEvent(new CustomEvent('copy-tracking-link', { bubbles: true, detail: { link: '{{ tracking_link }}' } }));"
+          >
+            <span>{{ t_copy_tracking_link | default: "نسخ رابط تتبع الأوردر 📋" }}</span>
+          </button>
+        {% endif %}
+      </div>
+
+      <!-- Deposit Reminder Banner -->
+      <div class="oufa-invoice-deposit-strip">
+        <div class="oufa-deposit-strip-text">
+          <strong>تأكيد الحجز:</strong> يرجي تحويل ديبوزيت 30% على فودافون كاش ({{ theme_data.vodafone_cash_number | default: "01019463070" }}) والباقي عند استلام البوكس.
+        </div>
+        {% assign whatsapp_clean = theme_data.whatsapp_number | default: "201276782506" | remove: "+" | remove: " " %}
+        <a
+          href="https://wa.me/{{ whatsapp_clean }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="oufa-btn oufa-btn-whatsapp oufa-btn-sm"
+        >
+          واتساب
+        </a>
+      </div>
+
+      <!-- Line Items List -->
+      <div class="oufa-invoice-items-card">
+        <h2 class="oufa-invoice-section-title">محتويات الأوردر</h2>
+        <div class="oufa-invoice-items-list">
+          {% for item in order.cart_items %}
+            <div class="oufa-invoice-item-row">
+              {% if item.thumb and item.thumb != "" %}
+                <img src="{{ item.thumb }}" alt="{{ item.name }}" class="oufa-invoice-item-thumb" loading="lazy" width="60" height="60" />
+              {% else %}
+                <div class="oufa-invoice-item-thumb-placeholder" aria-hidden="true">
+                  <span>OUFA</span>
+                </div>
+              {% endif %}
+
+              <div class="oufa-invoice-item-info">
+                <h3 class="oufa-invoice-item-title">{{ item.name }}</h3>
+                {% if item.variants and item.variants != "" %}
+                  <p class="oufa-invoice-item-variants">{{ item.variants }}</p>
+                {% endif %}
+                <div class="oufa-invoice-item-meta">
+                  <span>{{ t_items_count | default: "العدد" }}: {{ item.quantity }}</span>
+                  <span>•</span>
+                  <span>{{ t_piece_price | default: "سعر الوحدة" }}: {{ item.price }} {{ currency }}</span>
+                </div>
+              </div>
+
+              <div class="oufa-invoice-item-price">
+                <span>{{ item.total }} {{ currency }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Customer & Delivery Details -->
+      <div class="oufa-invoice-details-grid">
+        <div class="oufa-invoice-subcard">
+          <h3 class="oufa-invoice-subtitle">{{ t_shipping_details | default: "بيانات التوصيل في الزقازيق" }}</h3>
+          <dl class="oufa-invoice-dl">
+            <div class="oufa-dl-row">
+              <dt>{{ t_name | default: "الاسم" }}:</dt>
+              <dd>{{ order.full_name }}</dd>
+            </div>
+            <div class="oufa-dl-row">
+              <dt>{{ t_phone | default: "رقم الموبايل" }}:</dt>
+              <dd dir="ltr">{{ order.phone }}</dd>
+            </div>
+            <div class="oufa-dl-row">
+              <dt>{{ t_address | default: "العنوان بالتفصيل" }}:</dt>
+              <dd>{{ order.address }}</dd>
+            </div>
+            <div class="oufa-dl-row">
+              <dt>{{ t_payment_details | default: "طريقة الدفع" }}:</dt>
+              <dd>{{ order.payment_method | default: "ديبوزيت 30% فودافون كاش + الباقي عند الاستلام" }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Totals & Deposit Calculation -->
+        <div class="oufa-invoice-subcard oufa-invoice-totals-card">
+          <h3 class="oufa-invoice-subtitle">الحساب والديبوزيت</h3>
+          <dl class="oufa-invoice-dl">
+            <div class="oufa-dl-row">
+              <dt>{{ t_product_total | default: "إجمالي المنتجات" }}:</dt>
+              <dd>{{ order.cost }} {{ currency }}</dd>
+            </div>
+            {% unless order.is_digital %}
+              <div class="oufa-dl-row">
+                <dt>{{ t_shipping_cost | default: "التوصيل" }}:</dt>
+                <dd>{% if order.shipping_cost %}{{ order.shipping_cost }} {{ currency }}{% else %}{{ t_free_shipping | default: "يُحدد حسب المنطقة" }}{% endif %}</dd>
+              </div>
+            {% endunless %}
+            {% if order.coupon_discount and order.coupon_discount > 0 %}
+              <div class="oufa-dl-row oufa-dl-discount">
+                <dt>الخصم ({{ order.coupon_code }}):</dt>
+                <dd>-{{ order.coupon_discount }} {{ currency }}</dd>
+              </div>
+            {% endif %}
+            <div class="oufa-dl-row oufa-dl-grand-total">
+              <dt>{{ t_total | default: "الإجمالي الكلي" }}:</dt>
+              <dd><strong>{{ order.total_cost }} {{ currency }}</strong></dd>
+            </div>
+          </dl>
+
+          <!-- Deposit Breakdown (30% rounded UP) -->
+          {% if order.total_cost %}
+            {% assign dep_pct = theme_data.deposit_percent | default: 30 %}
+            {% assign min_dep = order.total_cost | times: dep_pct | plus: 99 | divided_by: 100 %}
+            {% assign remaining = order.total_cost | minus: min_dep %}
+            <div class="oufa-invoice-deposit-pills">
+              <div class="oufa-invoice-pill oufa-invoice-pill-dep">
+                <span>المطلوب فودافون كاش (30%):</span>
+                <strong>{{ min_dep }} {{ currency }}</strong>
+              </div>
+              <div class="oufa-invoice-pill oufa-invoice-pill-rem">
+                <span>المتبقي عند الاستلام:</span>
+                <strong>{{ remaining }} {{ currency }}</strong>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Order Timeline Notes -->
+      {% if order_notes.size > 0 %}
+        <div class="oufa-invoice-timeline-card">
+          <h3 class="oufa-invoice-subtitle">سجل متابعة الأوردر</h3>
+          <ul class="oufa-timeline-list">
+            <li>
+              <span class="oufa-timeline-point"></span>
+              <div class="oufa-timeline-content">
+                <strong>{{ t_order_created | default: "تم إنشاء الأوردر" }}</strong>
+                <time>{{ order.created_at }}</time>
+              </div>
+            </li>
+            {% for note in order_notes %}
+              <li>
+                <span class="oufa-timeline-point"></span>
+                <div class="oufa-timeline-content">
+                  <p>{{ note.note }}</p>
+                  <time>{{ note.created_at }}</time>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

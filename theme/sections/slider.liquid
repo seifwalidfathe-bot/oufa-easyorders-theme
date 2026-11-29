@@ -1,0 +1,111 @@
+<!-- OUFA Custom Theme: Hero Slider Section -->
+<section class="oufa-hero-slider-section" dir="rtl">
+  {% if slides and slides.size > 0 %}
+    <div class="oufa-slider-container">
+      <div class="oufa-slider-track" id="oufa-hero-slider">
+        {% for slide in slides limit: 3 %}
+          <div class="oufa-slide{% if forloop.first %} active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+            {% if slide.url != blank %}
+              <a href="{{ slide.url }}" class="oufa-slide-link">
+                <picture>
+                  {% if slide.mobile_image != blank %}
+                    <source media="(max-width: 425px)" srcset="{{ slide.mobile_image }}" />
+                  {% endif %}
+                  <img
+                    src="{{ slide.image }}"
+                    alt="{{ slide.alt | default: 'OUFA Breakfast Box' }}"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    class="oufa-slide-img"
+                    width="1440"
+                    height="600"
+                  />
+                </picture>
+              </a>
+            {% else %}
+              <div class="oufa-slide-media">
+                <picture>
+                  {% if slide.mobile_image != blank %}
+                    <source media="(max-width: 425px)" srcset="{{ slide.mobile_image }}" />
+                  {% endif %}
+                  <img
+                    src="{{ slide.image }}"
+                    alt="{{ slide.alt | default: 'OUFA Breakfast Box' }}"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    class="oufa-slide-img"
+                    width="1440"
+                    height="600"
+                  />
+                </picture>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if slides.size > 1 %}
+        <!-- Minimal Slider Dots (Max 3) -->
+        <div class="oufa-slider-dots" role="tablist" aria-label="شرائح الصور">
+          {% for slide in slides limit: 3 %}
+            <button
+              type="button"
+              class="oufa-slider-dot{% if forloop.first %} active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="الشريحة {{ forloop.index }}"
+              data-target-slide="{{ forloop.index0 }}"
+            ></button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <!-- Clean App-Like Morning Hero Fallback (No heavy images required) -->
+    <div class="oufa-hero-fallback">
+      <div class="oufa-container">
+        <div class="oufa-hero-fallback-card">
+          <div class="oufa-hero-pill-badge">
+            <span class="oufa-pill-dot" aria-hidden="true"></span>
+            <span>{{ theme_data.order_window_badge | default: "الطلب من 6 لـ 9 بالليل قبل يوم التسليم" }}</span>
+          </div>
+
+          <h1 class="oufa-hero-title">
+            يومك الحلو بيبدأ ببوكس فطار فريش من <span class="oufa-highlight-word">OUFA</span>
+          </h1>
+
+          <p class="oufa-hero-subtitle">
+            بوكسات فطار متكاملة بالطلب المسبق في الزقازيق. ساندوتشات لوكس أو توست أو كرواسون محشي مع فاكهة اليوم وأحلى آيس كوفي، متغلفة بشريطة صفرا توصل لحد باب بيتك أو تفرح بيها حد يعز عليك.
+          </p>
+
+          <div class="oufa-hero-actions">
+            <a href="#oufa-boxes" class="oufa-btn oufa-btn-primary oufa-btn-lg">
+              <span>اختار بوكسك وظبّطه</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </a>
+            <a href="#oufa-subscription" class="oufa-btn oufa-btn-outline oufa-btn-lg">
+              <span>الاشتراك الأسبوعي</span>
+            </a>
+          </div>
+
+          <!-- Feature badges strip -->
+          <div class="oufa-hero-features-strip">
+            <div class="oufa-feature-item">
+              <span class="oufa-feat-icon">🥖</span>
+              <span>مخبوزات فريش يومياً</span>
+            </div>
+            <div class="oufa-feature-item">
+              <span class="oufa-feat-icon">☕</span>
+              <span>فاكهة اليوم ومشروب مشمول</span>
+            </div>
+            <div class="oufa-feature-item">
+              <span class="oufa-feat-icon">🎀</span>
+              <span>تغليف شيك بشريطة صفرا</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>

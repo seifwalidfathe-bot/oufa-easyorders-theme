@@ -1,0 +1,101 @@
+<!-- OUFA Custom Theme: Blog Post Section -->
+{% if post %}
+  <article class="oufa-blog-post-page" dir="rtl" data-liquid-blog-post>
+    <div class="oufa-container oufa-blog-post-container">
+      <nav class="oufa-breadcrumbs" aria-label="مسار المقال">
+        <ol class="oufa-breadcrumbs-list">
+          <li class="oufa-breadcrumb-item">
+            <a href="/" class="oufa-breadcrumb-link">{{ home_text | default: "الرئيسية" }}</a>
+            <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+          </li>
+          <li class="oufa-breadcrumb-item">
+            <a href="/blog" class="oufa-breadcrumb-link">{{ blog_text | default: "المدونة" }}</a>
+            <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+          </li>
+          <li class="oufa-breadcrumb-item active" aria-current="page">
+            <span>{{ post.title }}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <header class="oufa-blog-post-header">
+        <div class="oufa-blog-meta">
+          {% if post.formatted_date != blank %}
+            <time datetime="{{ post.published_at }}">{{ post.formatted_date }}</time>
+          {% endif %}
+          {% if post.category != blank %}
+            <span> • {{ post.category }}</span>
+          {% endif %}
+        </div>
+        <h1 class="oufa-blog-post-title">{{ post.title }}</h1>
+
+        {% if share_links.size > 0 %}
+          <div class="oufa-blog-share-row">
+            <span class="oufa-share-label">{{ share_text | default: "مشاركة المقال" }}:</span>
+            <div class="oufa-share-links">
+              {% for link in share_links %}
+                <a href="{{ link.href }}" target="_blank" rel="noopener noreferrer" class="oufa-share-btn" aria-label="{{ link.label }}">
+                  {{ link.label }}
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </header>
+
+      {% if post.cover_image != blank %}
+        <div class="oufa-blog-post-cover-wrap">
+          <img
+            src="{{ post.cover_image }}"
+            alt="{{ post.title }}"
+            width="1200"
+            height="600"
+            loading="eager"
+            class="oufa-blog-post-cover"
+          />
+        </div>
+      {% endif %}
+
+      {% if post.content_html != blank %}
+        <div class="oufa-blog-post-body oufa-rich-text">
+          {{ post.content_html | raw }}
+        </div>
+      {% endif %}
+
+      {% if tags and tags.size > 0 %}
+        <div class="oufa-blog-tags-wrap">
+          <span class="oufa-tags-label">{{ tags_text | default: "الوسوم" }}:</span>
+          {% for tag in tags %}
+            <span class="oufa-tag-badge">{{ tag.label }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="oufa-blog-back-wrap">
+        <a href="/blog" class="oufa-btn oufa-btn-outline">{{ back_to_blog | default: "العودة للمدونة" }}</a>
+      </div>
+
+      {% if related_posts and related_posts.size > 0 %}
+        <section class="oufa-related-posts-section">
+          <h2 class="oufa-section-title">{{ you_may_also_like | default: "مقالات قد تهمك" }}</h2>
+          <div class="oufa-blog-grid">
+            {% for item in related_posts %}
+              <article class="oufa-blog-card">
+                <a href="{{ item.url }}" class="oufa-blog-card-link">
+                  {% if item.cover_image != blank %}
+                    <div class="oufa-blog-card-media">
+                      <img src="{{ item.cover_image }}" alt="{{ item.title }}" width="400" height="250" loading="lazy" class="oufa-blog-card-img" />
+                    </div>
+                  {% endif %}
+                  <div class="oufa-blog-card-body">
+                    <h3 class="oufa-blog-card-title">{{ item.title }}</h3>
+                  </div>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </article>
+{% endif %}

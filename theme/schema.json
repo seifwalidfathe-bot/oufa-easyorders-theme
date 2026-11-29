@@ -1,0 +1,233 @@
+[
+  {
+    "name": "header_delivery_pill",
+    "type": "string",
+    "default": "توصيل الزقازيق • 7 لـ 8 الصبح",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "شارة التوصيل في الهيدر أعلى الصفحة"
+  },
+  {
+    "name": "order_window_badge",
+    "type": "string",
+    "default": "الطلب من 6 لـ 9 بالليل",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "شارة نافذة الحجز المسبق"
+  },
+  {
+    "name": "order_window_text",
+    "type": "string",
+    "default": "بنستقبل الطلبات يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم، عشان كل بوكس يتجهز فريش الصبح بدري.",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "نص مواعيد فتح وغلق الطلب"
+  },
+  {
+    "name": "delivery_area",
+    "type": "string",
+    "default": "داخل الزقازيق بالكامل",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "نطاق التوصيل الجغرافي"
+  },
+  {
+    "name": "delivery_fees",
+    "type": "string",
+    "default": "من 20 لـ 40 ج.م حسب المنطقة",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "تكلفة التوصيل في الزقازيق"
+  },
+  {
+    "name": "delivery_hours",
+    "type": "string",
+    "default": "من 7:00 ص إلى 8:00 ص",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "مواعيد حركة الديليفري صباحاً"
+  },
+  {
+    "name": "self_pickup_enabled",
+    "type": "boolean",
+    "default": false,
+    "group": "معلومات الطلب والتوصيل",
+    "description": "تفعيل خيار الاستلام الذاتي من المكان (غير مؤكد - يظل معطلاً افتراضياً)"
+  },
+  {
+    "name": "self_pickup_text",
+    "type": "string",
+    "default": "الاستلام الذاتي من المكان متاح بالتنسيق المسبق مع فريق أوفا",
+    "group": "معلومات الطلب والتوصيل",
+    "description": "نص توضيح الاستلام الذاتي"
+  },
+  {
+    "name": "deposit_percent",
+    "type": "number",
+    "default": 30,
+    "group": "الديبوزيت والدفع",
+    "description": "نسبة الديبوزيت لتأكيد الحجز (بالـ %)"
+  },
+  {
+    "name": "vodafone_cash_number",
+    "type": "string",
+    "default": "01019463070",
+    "group": "الديبوزيت والدفع",
+    "description": "رقم محفظة فودافون كاش لتحويل الديبوزيت"
+  },
+  {
+    "name": "vodafone_cash_qr",
+    "type": "image",
+    "default": "",
+    "group": "الديبوزيت والدفع",
+    "description": "صورة كود QR لفودافون كاش (اختياري - يظهر عند رفعه)"
+  },
+  {
+    "name": "deposit_instruction_text",
+    "type": "string",
+    "default": "الأوردر بيتأكد بديبوزيت 30% من إجمالي الحساب بيتحول على فودافون كاش، والباقي عند الاستلام.",
+    "group": "الديبوزيت والدفع",
+    "description": "رسالة تعليمات تحويل الديبوزيت"
+  },
+  {
+    "name": "instapay_handle",
+    "type": "string",
+    "default": "",
+    "group": "الديبوزيت والدفع",
+    "description": "عنوان إنستاباي InstaPay IPA (يظل مخفياً طالما الحقل فارغ)"
+  },
+  {
+    "name": "instapay_qr",
+    "type": "image",
+    "default": "",
+    "group": "الديبوزيت والدفع",
+    "description": "صورة كود QR إنستاباي (مخفي طالما لم يُرفع)"
+  },
+  {
+    "name": "whatsapp_number",
+    "type": "string",
+    "default": "201276782506",
+    "group": "التواصل وخدمة العملاء",
+    "description": "رقم واتساب الرسمي لتأكيد التحويلات والاستفسارات"
+  },
+  {
+    "name": "whatsapp_deposit_msg",
+    "type": "string",
+    "default": "سلام عليكم OUFA، عملت أوردر من الموقع وبحول الديبوزيت على فودافون كاش.",
+    "group": "التواصل وخدمة العملاء",
+    "description": "الرسالة التلقائية في واتساب لتأكيد الديبوزيت"
+  },
+  {
+    "name": "corporate_whatsapp_prefill",
+    "type": "string",
+    "default": "سلام عليكم OUFA، حابب استفسر عن باقات الشركات والكميات للفطار الصباحي في الزقازيق.",
+    "group": "التواصل وخدمة العملاء",
+    "description": "الرسالة التلقائية لطلبات الشركات والمكاتب"
+  },
+  {
+    "name": "announcement_text",
+    "type": "string",
+    "default": "الطلب من 6 لـ 9 بالليل • التوصيل من 7 لـ 8 الصبح داخل الزقازيق • تأكيد الحجز بديبوزيت 30% فودافون كاش",
+    "group": "شريط التنبيهات",
+    "description": "نص الشريط الإعلاني أعلى الموقع"
+  },
+  {
+    "name": "instagram_url",
+    "type": "string",
+    "default": "https://www.instagram.com/oufa.89",
+    "group": "منصات التواصل الاجتماعي",
+    "description": "رابط حساب إنستجرام"
+  },
+  {
+    "name": "tiktok_url",
+    "type": "string",
+    "default": "https://www.tiktok.com/@oufa372",
+    "group": "منصات التواصل الاجتماعي",
+    "description": "رابط حساب تيك توك"
+  },
+  {
+    "name": "facebook_url",
+    "type": "string",
+    "default": "https://www.facebook.com/share/1FP7gQP9gK/",
+    "group": "منصات التواصل الاجتماعي",
+    "description": "رابط صفحة فيسبوك"
+  },
+  {
+    "name": "linktree_url",
+    "type": "string",
+    "default": "https://linktr.ee/OUFAaaa",
+    "group": "منصات التواصل الاجتماعي",
+    "description": "رابط Linktree"
+  },
+  {
+    "name": "subscription_whatsapp_prefill",
+    "type": "string",
+    "default": "سلام عليكم OUFA، حابب استفسر وأشترك في باقة الفطار الأسبوعية (6 بوكسات).",
+    "group": "الاشتراك الأسبوعي",
+    "description": "الرسالة التلقائية للاشتراك الأسبوعي"
+  },
+  {
+    "name": "subscription_rule_1",
+    "type": "string",
+    "default": "الاشتراك 6 بوكسات في الأسبوع: والدفع كله مقدماً قبل أول يوم استلام.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 1"
+  },
+  {
+    "name": "subscription_rule_2",
+    "type": "string",
+    "default": "حرية الاختيار اليومي: تقدر تختار أي بوكس كل يوم، وتبدّل بين البوكسات لحد 9 بالليل قبل يوم التسليم.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 2"
+  },
+  {
+    "name": "subscription_rule_3",
+    "type": "string",
+    "default": "مرونة فروق الأسعار: لو بدّلت لبوكس أغلى بتدفع الفرق، ولو لأرخص الفرق بيتحفظ لك كرصيد للأسبوع اللي بعده.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 3"
+  },
+  {
+    "name": "subscription_rule_4",
+    "type": "string",
+    "default": "إضافة الآيس موكا: الآيس موكا +10 جنيه عن كل يوم بتختاره.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 4"
+  },
+  {
+    "name": "subscription_rule_5",
+    "type": "string",
+    "default": "توفير الاستغناء: لو شلت الدرينك بتوفر 15 جنيه، ولو شلت الديزيرت بتوفر 15 جنيه (في بوكسات Kido و Standard بس).",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 5"
+  },
+  {
+    "name": "subscription_rule_6",
+    "type": "string",
+    "default": "ترحيل الأيام المعتذرة: لو مش هتستلم يوم، بلّغنا لحد 9 بالليل قبله، واليوم بيترحل لأي يوم تاني في نفس الأسبوع.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 6"
+  },
+  {
+    "name": "subscription_rule_7",
+    "type": "string",
+    "default": "تثبيت السعر أسبوعياً: سعر الاشتراك ثابت طول الأسبوع اللي تم دفعه، وممكن يتغير في الأسبوع الجديد مع إبلاغ العميل مسبقاً.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 7"
+  },
+  {
+    "name": "subscription_rule_8",
+    "type": "string",
+    "default": "التوصيل اليومي داخل الزقازيق: التوصيل بمصاريفه اليومية (من 20 لـ 40 ج.م حسب منطقتك) والتسليم من 7:00 ص إلى 8:00 ص.",
+    "group": "الاشتراك الأسبوعي",
+    "description": "شرط الاشتراك رقم 8"
+  },
+  {
+    "name": "logo_wordmark",
+    "type": "string",
+    "default": "OUFA",
+    "group": "مظهر الهوية",
+    "description": "الاسم النصي للبراند عند عدم توفر صورة لوجو"
+  },
+  {
+    "name": "brand_tagline",
+    "type": "string",
+    "default": "Ur day starts here • Zagazig, Egypt",
+    "group": "مظهر الهوية",
+    "description": "شعار البراند الصباحي"
+  }
+]

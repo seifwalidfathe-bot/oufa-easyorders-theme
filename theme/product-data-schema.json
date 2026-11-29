@@ -1,0 +1,26 @@
+[
+  {
+    "name": "custom_badge_title",
+    "type": "string",
+    "default": "",
+    "description": "شارة مخصصة للبوكس (مثل: الأكثر طلباً، باكدج الأطفال، توفير أسبوعي)"
+  },
+  {
+    "name": "box_inclusions",
+    "type": "string",
+    "default": "",
+    "description": "مكونات البوكس التفصيلية (ساندوتشات، ديزيرت، فاكهة اليوم)"
+  },
+  {
+    "name": "drink_info",
+    "type": "string",
+    "default": "يشمل فاكهة اليوم ومشروب (آيس كوفي، عصير فريش، أو آيس موكا +10)",
+    "description": "معلومات المشروبات والفاكهة المشمولة"
+  },
+  {
+    "name": "can_remove_dessert",
+    "type": "boolean",
+    "default": false,
+    "description": "هل متاح إمكانية الاستغناء عن الديزيرت وتوفير 15 ج.م؟ (خاص بـ Kido و Standard)"
+  }
+]

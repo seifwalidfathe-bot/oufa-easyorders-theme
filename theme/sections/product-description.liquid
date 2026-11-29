@@ -1,0 +1,62 @@
+<!-- OUFA Custom Theme: Product Description & Policy Accordion -->
+<div class="oufa-desc-accordion-wrap" dir="rtl">
+  <!-- Description Accordion Item -->
+  {% if description != "" %}
+    <details class="oufa-accordion-item" open>
+      <summary class="oufa-accordion-summary">
+        <span class="oufa-accordion-title">{{ description_label | default: "تفاصيل ومكونات البوكس" }}</span>
+        <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="oufa-accordion-panel">
+        <div class="oufa-rich-text product_description leading-relaxed">
+          {{ description | raw }}
+        </div>
+      </div>
+    </details>
+  {% endif %}
+
+  <!-- Delivery & Ordering Policy Item -->
+  <details class="oufa-accordion-item">
+    <summary class="oufa-accordion-summary">
+      <span class="oufa-accordion-title">مواعيد الحجز والتسليم في الزقازيق</span>
+      <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+    </summary>
+    <div class="oufa-accordion-panel">
+      <div class="oufa-rich-text">
+        <p><strong>مواعيد فتح الحجز:</strong> يومياً من الساعة 6:00 م حتى 9:00 م قبل يوم التسليم، لتجهيز المكونات طازجة صباحاً.</p>
+        <p><strong>مواعيد التوصيل:</strong> من الساعة 7:00 ص إلى 8:00 ص داخل جميع أنحاء مدينة الزقازيق.</p>
+        <p><strong>تكلفة التوصيل:</strong> {{ theme_data.delivery_fees | default: "من 20 إلى 40 ج.م حسب منطقتك داخل الزقازيق" }}.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- Deposit & Payment Policy Item -->
+  <details class="oufa-accordion-item">
+    <summary class="oufa-accordion-summary">
+      <span class="oufa-accordion-title">طريقة الدفع وتأكيد الحجز (الديبوزيت)</span>
+      <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+    </summary>
+    <div class="oufa-accordion-panel">
+      <div class="oufa-rich-text">
+        <p>يتم تأكيد الحجز بتحويل ديبوزيت <strong>{{ theme_data.deposit_percent | default: 30 }}%</strong> من قيمة الأوردر عبر محفظة فودافون كاش (<strong>{{ theme_data.vodafone_cash_number | default: "01019463070" }}</strong>).</p>
+        <p>المبلغ المتبقي يتم سداده نقداً عند استلام البوكس من مندوب التوصيل.</p>
+        <p>بعد إتمام الطلب، تظهر لك صفحة التأكيد مع زر مباشر لإرسال سكرين شوت التحويل لفريق أوفا على واتساب.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- Merchant Additional Policies (if passed by storefront) -->
+  {% for policy in policies %}
+    <details class="oufa-accordion-item">
+      <summary class="oufa-accordion-summary">
+        <span class="oufa-accordion-title">{{ policy.title }}</span>
+        <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="oufa-accordion-panel">
+        <div class="oufa-rich-text">
+          {{ policy.content }}
+        </div>
+      </div>
+    </details>
+  {% endfor %}
+</div>

@@ -1,0 +1,69 @@
+{
+  "header": {
+    "logo": "",
+    "links": [],
+    "is_use_config": true
+  },
+  "footer": {
+    "logo": "",
+    "categories": [],
+    "pages": [],
+    "social": [
+      {
+        "url": "https://www.instagram.com/oufa.89",
+        "type": "instagram",
+        "label": "Instagram"
+      },
+      {
+        "url": "https://www.tiktok.com/@oufa372",
+        "type": "tiktok",
+        "label": "TikTok"
+      },
+      {
+        "url": "https://www.facebook.com/share/1FP7gQP9gK/",
+        "type": "facebook",
+        "label": "Facebook"
+      },
+      {
+        "url": "https://linktr.ee/OUFAaaa",
+        "type": "linktree",
+        "label": "Linktree"
+      }
+    ],
+    "payment_img": "",
+    "is_use_config": true
+  },
+  "palette": {
+    "hd_bg": "#FFF9F2",
+    "hd_text": "#3E2328",
+    "ann_bg": "#3E2328",
+    "ann_text": "#FFF9F2",
+    "ft_bg": "#3E2328",
+    "ft_text": "#FFF9F2",
+    "buy_btn_bg": "#B83B6E",
+    "buy_btn_text": "#FFFFFF",
+    "buy_btn_border": "#B83B6E",
+    "crt_btn_bg": "#B83B6E",
+    "crt_btn_text": "#FFFFFF",
+    "crt_btn_border": "#B83B6E",
+    "product_name_text": "#3E2328",
+    "product_price_text": "#3E2328",
+    "product_sale_price_text": "#B83B6E",
+    "body_bg": "#FFF9F2",
+    "body_text": "#3E2328",
+    "input_border": "#DDA670",
+    "input_bg": "#FFFFFF",
+    "input_text": "#3E2328",
+    "checkout_form_bg": "#F9E8D6",
+    "checkout_heading_text": "#3E2328"
+  },
+  "announcement_bar": {
+    "text": [
+      "الطلب من 6 لـ 9 بالليل • التوصيل من 7 لـ 8 الصبح داخل الزقازيق",
+      "تأكيد الحجز بديبوزيت 30% فودافون كاش",
+      "بوكسات فطار فريش متغلفة بشريطة صفرا توصل لحد باب بيتك"
+    ],
+    "type": "simple",
+    "is_use_config": true
+  }
+}

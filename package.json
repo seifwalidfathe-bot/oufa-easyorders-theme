@@ -1,0 +1,12 @@
+{
+  "name": "oufa-theme",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "easyorders start"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "liquidjs": "^10.30.1"
+  }
+}

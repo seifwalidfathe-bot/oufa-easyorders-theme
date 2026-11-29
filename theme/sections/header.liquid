@@ -1,0 +1,246 @@
+<!-- OUFA Custom Theme: Header Section -->
+<div class="oufa-header-wrapper" dir="rtl">
+  <!-- Announcement Bar -->
+  {% if announcement_config and announcement_config.text.size > 0 %}
+    <div class="oufa-announcement-bar" data-ann-type="{{ announcement_config.type }}">
+      <div class="oufa-container oufa-ann-container">
+        {% if announcement_config.type == "marquee" %}
+          <div class="oufa-ann-marquee">
+            <div class="oufa-ann-marquee-track">
+              {% for i in (1..4) %}
+                {% for item in announcement_config.text %}
+                  <span class="oufa-ann-item">{{ item }}</span>
+                  <span class="oufa-ann-dot" aria-hidden="true">•</span>
+                {% endfor %}
+              {% endfor %}
+            </div>
+          </div>
+        {% elsif announcement_config.type == "slider" %}
+          <div class="oufa-ann-slider">
+            {% for item in announcement_config.text %}
+              <div class="oufa-ann-slide{% if forloop.first %} active{% endif %}">{{ item }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="oufa-ann-simple">
+            {% for item in announcement_config.text %}
+              <span>{{ item }}</span>
+              {% unless forloop.last %}<span class="oufa-ann-dot" aria-hidden="true">•</span>{% endunless %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% elsif announcement_text and announcement_text != "" %}
+    <div class="oufa-announcement-bar">
+      <div class="oufa-container oufa-ann-container">
+        <span>{{ announcement_text }}</span>
+      </div>
+    </div>
+  {% elsif theme_data.announcement_text != blank %}
+    <div class="oufa-announcement-bar">
+      <div class="oufa-container oufa-ann-container">
+        <span>{{ theme_data.announcement_text }}</span>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Main Sticky Header Bar -->
+  <header class="oufa-header" id="eo-header">
+    <div class="oufa-container oufa-header-inner">
+      <!-- Left: Mobile Menu Toggle & Brand Wordmark -->
+      <div class="oufa-header-brand-group">
+        <button
+          type="button"
+          id="eo-menu-btn"
+          class="oufa-hamburger-btn"
+          aria-label="القائمة"
+          aria-expanded="false"
+          aria-controls="oufa-mobile-drawer"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="16" y2="17"></line>
+          </svg>
+        </button>
+
+        <a href="/" class="oufa-brand-logo" aria-label="OUFA - الصفحة الرئيسية">
+          {% if logo and logo != "" %}
+            <img src="{{ logo }}" alt="{{ store_name | default: 'OUFA' }}" class="oufa-logo-img" />
+          {% else %}
+            <span class="oufa-brand-wordmark">{{ theme_data.logo_wordmark | default: "OUFA" }}</span>
+          {% endif %}
+        </a>
+
+        <!-- Delivery Pill (Header Badge) -->
+        <div class="oufa-header-pill">
+          <span class="oufa-pill-dot" aria-hidden="true"></span>
+          <span class="oufa-pill-text">{{ theme_data.header_delivery_pill | default: "توصيل الزقازيق • 7 لـ 8 الصبح" }}</span>
+        </div>
+      </div>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="oufa-desktop-nav" aria-label="التنقل الأساسي">
+        <a href="/" class="oufa-nav-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-nav-link">منيو البوكسات</a>
+        <a href="#oufa-subscription" class="oufa-nav-link">الاشتراك الأسبوعي</a>
+        <a href="#oufa-bulk" class="oufa-nav-link">باقات الشركات</a>
+        {% for cat in categories %}
+          <a href="{{ cat.url }}" class="oufa-nav-link">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+
+      <!-- Right: Action Icons (Search, Lang, Compare, Wishlist, Cart) -->
+      <div class="oufa-header-actions">
+        <!-- Search Button -->
+        <a href="/search" class="oufa-action-btn search-btn" aria-label="بحث في المنتجات">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <!-- Language Button (Required Element IDs) -->
+        <button
+          type="button"
+          id="header-lang-btn"
+          class="oufa-action-btn lang-btn"
+          aria-label="تغيير اللغة"
+          hidden
+          onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true, detail: { anchor: this } }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        {% if is_register_active %}
+          <button
+            type="button"
+            id="header-register"
+            class="oufa-action-btn register-btn"
+            aria-label="تسجيل الدخول / حساب جديد"
+            onclick="this.dispatchEvent(new CustomEvent('register-click', { bubbles: true }));"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+        {% endif %}
+
+        <!-- Compare Button (Optional in app, required ID when present) -->
+        <button
+          type="button"
+          class="oufa-action-btn compare-btn"
+          aria-label="المقارنة"
+          style="display:none;"
+          onclick="this.dispatchEvent(new CustomEvent('compare-click', { bubbles: true }));"
+        >
+          <span id="header-compare-count" class="oufa-count-badge" hidden>{{ compare_count | default: 0 }}</span>
+        </button>
+
+        <!-- Wishlist Link (Required ID when present) -->
+        <a href="/wishlist" class="oufa-action-btn wishlist-btn" aria-label="المفضلة" style="display:none;">
+          <span id="header-wishlist-count" class="oufa-count-badge" hidden>{{ wishlist_count | default: 0 }}</span>
+        </a>
+
+        <!-- Cart Button: Dispatches 'cart-click' event -->
+        <button
+          type="button"
+          class="oufa-cart-btn"
+          aria-label="سلة الطلبات"
+          onclick="this.dispatchEvent(new CustomEvent('cart-click', { bubbles: true }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="oufa-cart-label">السلة</span>
+          <span id="header-cart-count" class="oufa-cart-badge"{% if cart_count == 0 or cart_count == nil %} hidden{% endif %}>{{ cart_count | default: 0 }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer / Drawer Menu -->
+  <div id="oufa-mobile-drawer" class="oufa-drawer" aria-hidden="true">
+    <div class="oufa-drawer-backdrop" id="eo-drawer-backdrop"></div>
+    <div class="oufa-drawer-panel">
+      <div class="oufa-drawer-header">
+        <span class="oufa-brand-wordmark oufa-brand-wordmark-sm">{{ theme_data.logo_wordmark | default: "OUFA" }}</span>
+        <button type="button" class="oufa-drawer-close" id="eo-drawer-close" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="oufa-drawer-order-pill">
+        <span class="oufa-pill-dot" aria-hidden="true"></span>
+        <span>{{ theme_data.order_window_text | default: "الطلب من 6 لـ 9 بالليل • التوصيل من 7 لـ 8 الصبح" }}</span>
+      </div>
+
+      <nav class="oufa-drawer-nav">
+        <a href="/" class="oufa-drawer-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-drawer-link">منيو بوكسات الفطار</a>
+        <a href="#oufa-subscription" class="oufa-drawer-link">الاشتراك الأسبوعي (6 بوكسات)</a>
+        <a href="#oufa-bulk" class="oufa-drawer-link">باقات الشركات والمكاتب</a>
+        {% for cat in categories %}
+          <a href="{{ cat.url }}" class="oufa-drawer-link">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+
+      {% if is_register_active %}
+        <button
+          type="button"
+          id="header-register-mobile"
+          class="oufa-drawer-btn register-btn"
+          onclick="this.dispatchEvent(new CustomEvent('register-click', { bubbles: true }));"
+        >
+          تسجيل الدخول / حساب جديد
+        </button>
+      {% endif %}
+
+      <button
+        type="button"
+        id="header-lang-mobile"
+        class="oufa-drawer-btn lang-btn"
+        hidden
+        onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true }));"
+      >
+        تغيير اللغة
+      </button>
+
+      <!-- Drawer Contact & WhatsApp -->
+      <div class="oufa-drawer-footer">
+        {% assign whatsapp_clean = theme_data.whatsapp_number | default: "201276782506" | remove: "+" | remove: " " %}
+        <a
+          href="https://wa.me/{{ whatsapp_clean }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="oufa-btn oufa-btn-whatsapp oufa-btn-full"
+        >
+          <span>تواصل معنا على واتساب</span>
+        </a>
+
+        <div class="oufa-drawer-social">
+          {% if theme_data.instagram_url != blank %}
+            <a href="{{ theme_data.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          {% endif %}
+          {% if theme_data.tiktok_url != blank %}
+            <a href="{{ theme_data.tiktok_url }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+          {% endif %}
+          {% if theme_data.facebook_url != blank %}
+            <a href="{{ theme_data.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<!-- OUFA Custom Theme: Product Details Section -->
+<div class="oufa-product-details-wrap" dir="rtl">
+  <!-- Eyebrow Badge -->
+  <div class="oufa-pd-badge-row">
+    <span class="oufa-badge oufa-badge-gold">{{ theme_data.order_window_badge | default: "الطلب من 6 لـ 9 بالليل" }}</span>
+    {% if product_theme_data.custom_badge_title != blank %}
+      <span class="oufa-badge oufa-badge-primary">{{ product_theme_data.custom_badge_title }}</span>
+    {% endif %}
+  </div>
+
+  <!-- Product Title -->
+  <h1 class="oufa-pd-title">{{ product_name }}</h1>
+
+  <!-- Price Row -->
+  <div class="oufa-pd-price-row">
+    {% if sale_price and sale_price < price %}
+      <span class="oufa-pd-price oufa-price-sale">{{ sale_price }} {{ currency }}</span>
+      <span class="oufa-pd-price-old">{{ price }} {{ currency }}</span>
+      <span class="oufa-pd-discount-badge">وفر {{ price | minus: sale_price }} {{ currency }}</span>
+    {% else %}
+      <span class="oufa-pd-price">{{ price }} {{ currency }}</span>
+    {% endif %}
+  </div>
+
+  <!-- Order & Delivery Hint Pill -->
+  <div class="oufa-pd-delivery-hint">
+    <span class="oufa-hint-icon">🛵</span>
+    <span>التسليم في الزقازيق من 7:00 ص لـ 8:00 ص • التوصيل {{ theme_data.delivery_fees | default: "من 20 لـ 40 ج.م" }}</span>
+  </div>
+
+  <!-- Box Inclusions & Customization Guide -->
+  <div class="oufa-pd-inclusions-card">
+    <h3 class="oufa-inclusions-title">
+      <span class="oufa-inclusions-icon">✨</span>
+      <span>مشتملات كل بوكس وتخصيص المشروب:</span>
+    </h3>
+    <ul class="oufa-inclusions-list">
+      <li>
+        <strong>فاكهة اليوم طازجة:</strong> مشمولة مجاناً مع كل بوكس.
+      </li>
+      <li>
+        <strong>المشروب المشمول:</strong> تقدر تختار بين آيس كوفي أو عصير فريش بدون أي تكلفة إضافية.
+      </li>
+      <li>
+        <strong>آيس موكا:</strong> إضافة +10 ج.م فقط عند اختيار الآيس موكا.
+      </li>
+      <li>
+        <strong>توفير الاستغناء:</strong> تقدر تطلب البوكس بدون مشروب ويوفر 15 ج.م.
+      </li>
+      {% if product_theme_data.can_remove_dessert %}
+        <li>
+          <strong>توفير الديزيرت:</strong> متاح في هذا البوكس إمكانية الاستغناء عن الديزيرت وتوفير 15 ج.م إضافية.
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <!-- Deposit & Payment Hint -->
+  <div class="oufa-pd-deposit-notice">
+    <div class="oufa-deposit-icon">💬</div>
+    <div>
+      <strong>تأكيد الحجز والديبوزيت:</strong>
+      <p>الحجز بيتأكد بتحويل ديبوزيت {{ theme_data.deposit_percent | default: 30 }}% فودافون كاش ({{ theme_data.vodafone_cash_number | default: "01019463070" }}) والباقي عند استلام البوكس الصبح.</p>
+    </div>
+  </div>
+
+  <!-- Short Description (when is_description_in_details is active) -->
+  {% if description and description != "" %}
+    <div class="oufa-pd-short-desc">
+      {{ description | raw }}
+    </div>
+  {% endif %}
+</div>

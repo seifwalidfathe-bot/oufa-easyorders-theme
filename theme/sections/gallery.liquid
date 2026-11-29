@@ -1,0 +1,64 @@
+<!-- OUFA Custom Theme: Gallery Section -->
+<div class="oufa-gallery-wrap" role="region" aria-label="{{ product_name }} — معرض صور البوكس" dir="rtl">
+  <!-- Main Display Area -->
+  <div class="oufa-gallery-main" id="oufa-gallery-main">
+    {% if mainImage and mainImage != "" %}
+      {% if mainImage contains '.mp4' %}
+        <video
+          id="gallery-main-video"
+          src="{{ mainImage }}"
+          controls
+          playsinline
+          autoplay
+          muted
+          preload="metadata"
+          class="oufa-gallery-video"
+        ></video>
+      {% else %}
+        <img
+          id="gallery-main-image"
+          src="{{ mainImage }}"
+          alt="{{ product_name }}"
+          class="oufa-gallery-main-img"
+          loading="eager"
+          width="600"
+          height="600"
+        />
+      {% endif %}
+    {% else %}
+      <!-- Clean CSS/SVG Placeholder for Gallery Photo -->
+      <div class="oufa-gallery-placeholder">
+        <div class="oufa-placeholder-kraft-box oufa-placeholder-kraft-lg">
+          <div class="oufa-placeholder-ribbon oufa-placeholder-ribbon-lg" aria-hidden="true"></div>
+          <div class="oufa-placeholder-sticker oufa-placeholder-sticker-lg">
+            <span class="oufa-placeholder-text">OUFA</span>
+          </div>
+        </div>
+        <p class="oufa-placeholder-caption">صورة البوكس الاحترافية قريباً</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Thumbnails Row (Tabs) -->
+  {% if images.size > 1 %}
+    <div class="oufa-gallery-thumbs" role="tablist" aria-label="صور إضافية للبوكس">
+      {% for img in images %}
+        <button
+          type="button"
+          class="oufa-thumb-btn{% if img == mainImage %} active{% endif %}"
+          role="tab"
+          aria-selected="{% if img == mainImage %}true{% else %}false{% endif %}"
+          aria-label="عرض صورة {{ forloop.index }}"
+          data-src="{{ img }}"
+        >
+          {% if img contains '.mp4' %}
+            <span class="oufa-video-badge">▶</span>
+            <video src="{{ img }}" muted playsinline preload="metadata" class="oufa-thumb-media"></video>
+          {% else %}
+            <img src="{{ img }}" alt="{{ product_name }}" loading="lazy" class="oufa-thumb-media" width="70" height="70" />
+          {% endif %}
+        </button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

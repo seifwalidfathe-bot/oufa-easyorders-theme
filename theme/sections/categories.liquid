@@ -1,0 +1,35 @@
+<!-- OUFA Custom Theme: Categories Horizontal Chips -->
+<section class="oufa-categories-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-chips-wrapper">
+      <div class="oufa-chips-track" role="navigation" aria-label="أقسام الفطار">
+        <!-- All / Home chip -->
+        <a href="#oufa-boxes" class="oufa-chip active">
+          <span class="oufa-chip-icon">☀️</span>
+          <span class="oufa-chip-label">كل البوكسات</span>
+        </a>
+
+        {% for cat in categories %}
+          <a href="/collections/{{ cat.slug }}" class="oufa-chip">
+            {% if cat.thumb and cat.thumb != "" %}
+              <img src="{{ cat.thumb }}" alt="{{ cat.name }}" class="oufa-chip-thumb" loading="lazy" width="24" height="24" />
+            {% else %}
+              <span class="oufa-chip-icon">🥪</span>
+            {% endif %}
+            <span class="oufa-chip-label">{{ cat.name }}</span>
+          </a>
+        {% endfor %}
+
+        <a href="#oufa-subscription" class="oufa-chip oufa-chip-gold">
+          <span class="oufa-chip-icon">📅</span>
+          <span class="oufa-chip-label">الاشتراك الأسبوعي</span>
+        </a>
+
+        <a href="#oufa-bulk" class="oufa-chip oufa-chip-kraft">
+          <span class="oufa-chip-icon">🏢</span>
+          <span class="oufa-chip-label">طلبات الشركات</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

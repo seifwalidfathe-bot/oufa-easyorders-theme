@@ -1,0 +1,20 @@
+<!-- OUFA Custom Theme: Breadcrumbs Section -->
+<nav class="oufa-breadcrumbs" aria-label="مسار التصفح" dir="rtl">
+  <div class="oufa-container">
+    <ol class="oufa-breadcrumbs-list">
+      <li class="oufa-breadcrumb-item">
+        <a href="/" class="oufa-breadcrumb-link">{{ home_text | default: "الرئيسية" }}</a>
+        <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+      </li>
+      {% for crumb in categories %}
+        <li class="oufa-breadcrumb-item">
+          <a href="/collections/{{ crumb.slug }}" class="oufa-breadcrumb-link">{{ crumb.name }}</a>
+          <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+      {% endfor %}
+      <li class="oufa-breadcrumb-item active" aria-current="page">
+        <span>{{ product_name }}</span>
+      </li>
+    </ol>
+  </div>
+</nav>

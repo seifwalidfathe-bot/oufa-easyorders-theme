@@ -1,0 +1,55 @@
+{
+  "icon": "https://files.easy-orders.net/1778107568557501919.png",
+  "label": "ريلز وفيديوهات إنستجرام (@oufa.89)",
+  "section_schema": [
+    {
+      "name": "badge",
+      "type": "string",
+      "default": "ريلز الصباح • @oufa.89",
+      "description": "شارة أعلى العنوان"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "شوف بوكسات OUFA على الطبيعة",
+      "description": "عنوان القسم"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "فيديوهات فتح البوكسات وتفاصيل التغليف الفريش بشريطة صفرا من حسابنا على إنستجرام.",
+      "description": "الوصف التوضيحي"
+    },
+    {
+      "name": "instagram_handle",
+      "type": "string",
+      "default": "oufa.89",
+      "description": "اسم حساب إنستجرام"
+    },
+    {
+      "name": "reels",
+      "type": "object_array",
+      "description": "فيديوهات وريلز إنستجرام",
+      "fields": [
+        {
+          "name": "tag",
+          "type": "string",
+          "default": "Reel • هدية الصبح",
+          "description": "نوع الفيديو أو الشارة"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "متستخسرش تكون سبب في بداية يوم جميل لحد يعز عليك — Better Gift",
+          "description": "الكابشن أو الوصف"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "default": "https://www.instagram.com/p/DgNs3BkNb8I/",
+          "description": "رابط الريل على إنستجرام"
+        }
+      ]
+    }
+  ]
+}

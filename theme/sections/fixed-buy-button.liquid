@@ -1,0 +1,66 @@
+<!-- OUFA Custom Theme: Fixed Sticky Buy Button -->
+<div class="oufa-fixed-buy-bar" dir="rtl">
+  <div class="oufa-container oufa-fixed-buy-inner">
+    <!-- Product Info Preview -->
+    <div class="oufa-fixed-buy-info">
+      {% if thumb and thumb != "" %}
+        <img class="oufa-fixed-buy-thumb" src="{{ thumb }}" alt="{{ product_name }}" width="48" height="48" />
+      {% else %}
+        <div class="oufa-fixed-buy-thumb-placeholder" aria-hidden="true">
+          <span>OUFA</span>
+        </div>
+      {% endif %}
+
+      <div class="oufa-fixed-buy-details">
+        <span class="oufa-fixed-buy-title">{{ product_name }}</span>
+        <div class="oufa-fixed-buy-price-row">
+          {% if sale_price and sale_price < price %}
+            <span class="oufa-fixed-price-sale">{{ sale_price }} {{ currency }}</span>
+            <span class="oufa-fixed-price-old">{{ price }} {{ currency }}</span>
+          {% else %}
+            <span class="oufa-fixed-price">{{ price }} {{ currency }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions: Quantity & Buy Button -->
+    <div class="oufa-fixed-buy-actions">
+      {% unless hide_quantity %}
+        <div class="oufa-qty-stepper" role="group" aria-label="تحديد الكمية">
+          <button
+            type="button"
+            class="oufa-qty-btn"
+            aria-label="إنقاص الكمية"
+            onclick="this.dispatchEvent(new CustomEvent('decrement-quantity', { bubbles: true }));"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <span class="oufa-qty-val" aria-live="polite">{{ quantity | default: 1 }}</span>
+          <button
+            type="button"
+            class="oufa-qty-btn"
+            aria-label="زيادة الكمية"
+            {% if increase_disabled %}disabled aria-disabled="true"{% endif %}
+            onclick="this.dispatchEvent(new CustomEvent('increment-quantity', { bubbles: true }));"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      {% endunless %}
+
+      <button
+        type="button"
+        class="oufa-btn oufa-btn-primary oufa-fixed-cta-btn"
+        {% if disabled %}disabled aria-disabled="true"{% endif %}
+        onclick="this.dispatchEvent(new CustomEvent('buy-now', { bubbles: true }));"
+      >
+        <span>{{ buy_now_text | default: "اطلب البوكس دلوقتي" }}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
