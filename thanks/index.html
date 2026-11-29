@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شكراً لطلبك | OUFA Breakfast Zagazig</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Demo Navigation Pill Bar */
+    .oufa-preview-bar {
+      background: #3E2328;
+      color: #FFF9F2;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid #F1CC5E;
+    }
+    .oufa-preview-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .oufa-preview-links a {
+      color: #F1CC5E;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(241, 204, 94, 0.15);
+    }
+    .oufa-preview-links a:hover {
+      background: #F1CC5E;
+      color: #3E2328;
+    }
+  </style>
+</head>
+<body>
+  <div class="oufa-preview-bar">
+    <span>✨ معاينة حية لقالب OUFA الرسمي (Easy Orders)</span>
+    <div class="oufa-preview-links">
+      <a href="../">الرئيسية</a>
+      <a href="../products/ogs-package">بوكس الـ OG's (95)</a>
+      <a href="../products/kido-box">بوكس الـ Kido (130)</a>
+      <a href="../products/oufa-standard-box">بوكس Standard (180)</a>
+      <a href="../thanks/">صفحة الشكر والديبوزيت</a>
+      <a href="../invoice/">الفاتورة</a>
+    </div>
+  </div>
+  <!-- OUFA Custom Theme: Header Section -->
+<div class="oufa-header-wrapper" dir="rtl">
+  <!-- Announcement Bar -->
+  
+    <div class="oufa-announcement-bar">
+      <div class="oufa-container oufa-ann-container">
+        <span>الطلب من 6 لـ 9 بالليل • التوصيل من 7 لـ 8 الصبح داخل الزقازيق • تأكيد الحجز بديبوزيت 30% فودافون كاش</span>
+      </div>
+    </div>
+  
+
+  <!-- Main Sticky Header Bar -->
+  <header class="oufa-header" id="eo-header">
+    <div class="oufa-container oufa-header-inner">
+      <!-- Left: Mobile Menu Toggle & Brand Wordmark -->
+      <div class="oufa-header-brand-group">
+        <button
+          type="button"
+          id="eo-menu-btn"
+          class="oufa-hamburger-btn"
+          aria-label="القائمة"
+          aria-expanded="false"
+          aria-controls="oufa-mobile-drawer"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="16" y2="17"></line>
+          </svg>
+        </button>
+
+        <a href="../" class="oufa-brand-logo" aria-label="OUFA - الصفحة الرئيسية">
+          
+            <span class="oufa-brand-wordmark">OUFA</span>
+          
+        </a>
+
+        <!-- Delivery Pill (Header Badge) -->
+        <div class="oufa-header-pill">
+          <span class="oufa-pill-dot" aria-hidden="true"></span>
+          <span class="oufa-pill-text">توصيل الزقازيق • 7 لـ 8 الصبح</span>
+        </div>
+      </div>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="oufa-desktop-nav" aria-label="التنقل الأساسي">
+        <a href="../" class="oufa-nav-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-nav-link">منيو البوكسات</a>
+        <a href="#oufa-subscription" class="oufa-nav-link">الاشتراك الأسبوعي</a>
+        <a href="#oufa-bulk" class="oufa-nav-link">باقات الشركات</a>
+        
+      </nav>
+
+      <!-- Right: Action Icons (Search, Lang, Compare, Wishlist, Cart) -->
+      <div class="oufa-header-actions">
+        <!-- Search Button -->
+        <a href="/search" class="oufa-action-btn search-btn" aria-label="بحث في المنتجات">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <!-- Language Button (Required Element IDs) -->
+        <button
+          type="button"
+          id="header-lang-btn"
+          class="oufa-action-btn lang-btn"
+          aria-label="تغيير اللغة"
+          hidden
+          onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true, detail: { anchor: this } }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        
+
+        <!-- Compare Button (Optional in app, required ID when present) -->
+        <button
+          type="button"
+          class="oufa-action-btn compare-btn"
+          aria-label="المقارنة"
+          style="display:none;"
+          onclick="this.dispatchEvent(new CustomEvent('compare-click', { bubbles: true }));"
+        >
+          <span id="header-compare-count" class="oufa-count-badge" hidden>0</span>
+        </button>
+
+        <!-- Wishlist Link (Required ID when present) -->
+        <a href="/wishlist" class="oufa-action-btn wishlist-btn" aria-label="المفضلة" style="display:none;">
+          <span id="header-wishlist-count" class="oufa-count-badge" hidden>0</span>
+        </a>
+
+        <!-- Cart Button: Dispatches 'cart-click' event -->
+        <button
+          type="button"
+          class="oufa-cart-btn"
+          aria-label="سلة الطلبات"
+          onclick="this.dispatchEvent(new CustomEvent('cart-click', { bubbles: true }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="oufa-cart-label">السلة</span>
+          <span id="header-cart-count" class="oufa-cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer / Drawer Menu -->
+  <div id="oufa-mobile-drawer" class="oufa-drawer" aria-hidden="true">
+    <div class="oufa-drawer-backdrop" id="eo-drawer-backdrop"></div>
+    <div class="oufa-drawer-panel">
+      <div class="oufa-drawer-header">
+        <span class="oufa-brand-wordmark oufa-brand-wordmark-sm">OUFA</span>
+        <button type="button" class="oufa-drawer-close" id="eo-drawer-close" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="oufa-drawer-order-pill">
+        <span class="oufa-pill-dot" aria-hidden="true"></span>
+        <span>بنستقبل الطلبات يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم، عشان كل بوكس يتجهز فريش الصبح بدري.</span>
+      </div>
+
+      <nav class="oufa-drawer-nav">
+        <a href="../" class="oufa-drawer-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-drawer-link">منيو بوكسات الفطار</a>
+        <a href="#oufa-subscription" class="oufa-drawer-link">الاشتراك الأسبوعي (6 بوكسات)</a>
+        <a href="#oufa-bulk" class="oufa-drawer-link">باقات الشركات والمكاتب</a>
+        
+      </nav>
+
+      
+
+      <button
+        type="button"
+        id="header-lang-mobile"
+        class="oufa-drawer-btn lang-btn"
+        hidden
+        onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true }));"
+      >
+        تغيير اللغة
+      </button>
+
+      <!-- Drawer Contact & WhatsApp -->
+      <div class="oufa-drawer-footer">
+        
+        <a
+          href="https://wa.me/201276782506"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="oufa-btn oufa-btn-whatsapp oufa-btn-full"
+        >
+          <span>تواصل معنا على واتساب</span>
+        </a>
+
+        <div class="oufa-drawer-social">
+          
+            <a href="https://www.instagram.com/oufa.89" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          
+          
+            <a href="https://www.tiktok.com/@oufa372" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+          
+          
+            <a href="https://www.facebook.com/share/1FP7gQP9gK/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- OUFA Custom Theme: Thank-You & Vodafone Cash Deposit Section -->
+<div class="oufa-thanks-section" dir="rtl">
+  <div class="oufa-container oufa-thanks-container">
+    <div class="oufa-thanks-card">
+      <!-- Success Icon & Header -->
+      <div class="oufa-thanks-icon-wrap" aria-hidden="true">
+        <div class="oufa-thanks-sun-icon">☀️</div>
+      </div>
+
+      <h1 class="oufa-thanks-title">شكراً لطلبك من OUFA! 🎉</h1>
+      <p class="oufa-thanks-subtitle">أوردرك اتسجل عندنا بنجاح، وخطوة واحدة بس باقية لتأكيد الحجز الصباحي.</p>
+
+      
+
+      <!-- Critical Payment & Deposit Banner (Manual Deposit Notice) -->
+      <div class="oufa-deposit-alert-box">
+        <div class="oufa-deposit-alert-badge">
+          <span>⚠️ تنبيه هام بخصوص الدفع</span>
+        </div>
+        <p class="oufa-deposit-alert-text">
+          <strong>الدفع لم يتم على الموقع.</strong> خدمة OUFA تعمل بنظام الديبوزيت المسبق لتجهيز البوكسات فريش. يُرجى تحويل الديبوزيت (30% من الحساب) عبر فودافون كاش، والباقي يُدفع كاش لمندوب التوصيل عند الاستلام.
+        </p>
+      </div>
+
+      <!-- Vodafone Cash Transfer Card -->
+      <div class="oufa-cash-instructions-card">
+        <h2 class="oufa-cash-card-title">
+          <span class="oufa-cash-icon">📱</span>
+          <span>بيانات تحويل فودافون كاش</span>
+        </h2>
+
+        <!-- Number & Quick Copy Button -->
+        <div class="oufa-cash-field">
+          <span class="oufa-cash-field-label">رقم المحفظة للتحويل:</span>
+          <div class="oufa-cash-field-row">
+            <span class="oufa-copyable-val" id="thanks-vc-num" dir="ltr">01019463070</span>
+            <button
+              type="button"
+              class="oufa-btn oufa-btn-copy"
+              data-copy-target="#thanks-vc-num"
+              aria-label="نسخ رقم فودافون كاش"
+            >
+              نسخ الرقم 📋
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional QR Code (Rendered ONLY if uploaded) -->
+        
+
+        <!-- Optional InstaPay (Hidden completely when empty) -->
+        
+
+        <!-- Deposit Calculation Display -->
+        <div class="oufa-deposit-calc-card" id="oufa-deposit-calc" data-deposit-pct="30">
+          <div class="oufa-calc-row">
+            <span class="oufa-calc-label">نسبة الديبوزيت المطلوبة:</span>
+            <span class="oufa-calc-val"><strong>30%</strong> من إجمالي الأوردر</span>
+          </div>
+
+          <!-- Dynamic deposit values computed by Liquid (if order in scope) or JS -->
+          
+            
+            
+            
+            <div class="oufa-calc-breakdown">
+              <div class="oufa-calc-pill oufa-calc-pill-deposit">
+                <span>المطلوب تحويله ديبوزيت:</span>
+                <strong>29.49 ج.م</strong>
+              </div>
+              <div class="oufa-calc-pill oufa-calc-pill-remaining">
+                <span>المتبقي عند الاستلام:</span>
+                <strong>65.51 ج.م</strong>
+              </div>
+            </div>
+          
+        </div>
+
+        <!-- WhatsApp Pre-filled Confirmation Button -->
+        
+        
+        
+          
+          
+        
+
+        <div class="oufa-thanks-wa-action">
+          <p class="oufa-wa-instruction">بعد التحويل، اضغط الزرار ده وابعت لنا سكرين شوت العملية لتأكيد الحجز الصباحي:</p>
+          <a
+            href="https://wa.me/201276782506?text=%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+OUFA%D8%8C+%D8%B9%D9%85%D9%84%D8%AA+%D8%A3%D9%88%D8%B1%D8%AF%D8%B1+%D8%A8%D9%82%D9%8A%D9%85%D8%A9+95+%D8%AC.%D9%85+%D8%A8%D8%A7%D8%B3%D9%85+(%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D8%B5%D8%B7%D9%81%D9%89)+%D9%88%D8%A8%D8%AD%D9%88%D9%84+%D8%AF%D9%8A%D8%A8%D9%88%D8%B2%D9%8A%D8%AA+29.49+%D8%AC.%D9%85+%D9%84%D8%AA%D8%A3%D9%83%D9%8A%D8%AF+%D8%A7%D9%84%D8%AD%D8%AC%D8%B2."
+            id="oufa-thanks-wa-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oufa-btn oufa-btn-whatsapp oufa-btn-lg oufa-btn-full"
+          >
+            <svg class="oufa-btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span>إرسال سكرين شوت التحويل على واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Custom HTML Content (if configured by merchant) -->
+      
+
+      <!-- Go Home Button (Dispatches 'go-home' event) -->
+      
+        <div class="oufa-thanks-home-wrap">
+          <button
+            type="button"
+            class="oufa-btn oufa-btn-outline oufa-btn-lg"
+            onclick="this.dispatchEvent(new CustomEvent('go-home', { bubbles: true }));"
+          >
+            العودة للرئيسية
+          </button>
+        </div>
+      
+
+      
+    </div>
+  </div>
+</div>
+<!-- OUFA Custom Theme: Footer Section -->
+<footer class="oufa-footer" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-footer-grid">
+      <!-- Col 1: Brand & Morning Promise -->
+      <div class="oufa-footer-col oufa-footer-brand-col">
+        <a href="../" class="oufa-footer-logo-link">
+          
+            <span class="oufa-brand-wordmark oufa-brand-wordmark-light">OUFA</span>
+          
+        </a>
+        <p class="oufa-footer-tagline">Ur day starts here • Zagazig, Egypt</p>
+        <p class="oufa-footer-desc">بوكسات فطار متكاملة بالطلب المسبق في الزقازيق. خامات فريش وتغليف راقي بشريطة صفرا يوصلك الصبح أول اليوم.</p>
+
+        <!-- Social Channels -->
+        <div class="oufa-footer-social">
+          
+          
+            <a href="https://www.instagram.com/oufa.89" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Instagram">
+              <span>إنستجرام</span>
+            </a>
+          
+
+          
+          
+            <a href="https://www.tiktok.com/@oufa372" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="TikTok">
+              <span>تيك توك</span>
+            </a>
+          
+
+          
+          
+            <a href="https://www.facebook.com/share/1FP7gQP9gK/" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Facebook">
+              <span>فيسبوك</span>
+            </a>
+          
+
+          
+          
+            <a href="https://linktr.ee/OUFAaaa" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Linktree">
+              <span>Linktree</span>
+            </a>
+          
+        </div>
+      </div>
+
+      <!-- Col 2: Operating & Delivery Notice -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">مواعيد وتفاصيل الخدمة</h3>
+        <ul class="oufa-footer-list">
+          <li>
+            <span class="oufa-list-icon">⏰</span>
+            <div>
+              <strong>مواعيد فتح الحجز:</strong>
+              <p>بنستقبل الطلبات يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم، عشان كل بوكس يتجهز فريش الصبح بدري.</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">🛵</span>
+            <div>
+              <strong>التوصيل الصباحي:</strong>
+              <p>من 7:00 ص إلى 8:00 ص (داخل الزقازيق بالكامل)</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">💵</span>
+            <div>
+              <strong>مصاريف التوصيل:</strong>
+              <p>من 20 لـ 40 ج.م حسب المنطقة</p>
+            </div>
+          </li>
+          
+        </ul>
+      </div>
+
+      <!-- Col 3: Deposit & Quick Contact -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">الديبوزيت والتأكيد</h3>
+        <p class="oufa-footer-text">الحجز بيتأكد بتحويل ديبوزيت 30% على محفظة فودافون كاش:</p>
+        
+        <div class="oufa-footer-cash-box">
+          <span class="oufa-cash-label">رقم فودافون كاش:</span>
+          <div class="oufa-cash-row">
+            <span class="oufa-cash-num" id="footer-vc-num" dir="ltr">01019463070</span>
+            <button
+              type="button"
+              class="oufa-copy-btn"
+              data-copy-target="#footer-vc-num"
+              aria-label="نسخ رقم فودافون كاش"
+            >
+              نسخ
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="oufa-footer-wa-wrap">
+          <a
+            href="https://wa.me/201276782506"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oufa-btn oufa-btn-whatsapp oufa-btn-sm"
+          >
+            <span>خدمة العملاء على واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 4: Newsletter Subscription (Valid Event footer-subscribe) -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">عروض الصباح والإضافات الجديدة</h3>
+        <p class="oufa-footer-text">سجّل إيميلك عشان يوصلك منيو الأسبوع وبوكسات المناسبات الصباحية.</p>
+
+        <form
+          class="oufa-subscribe-form"
+          novalidate
+          onsubmit="
+            event.preventDefault();
+            if (!this.checkValidity()) {
+              this.reportValidity();
+              return;
+            }
+            var input = this.elements.email;
+            var email = input && input.value ? String(input.value).trim() : '';
+            this.dispatchEvent(new CustomEvent('footer-subscribe', {
+              bubbles: true,
+              detail: { email: email }
+            }));
+            this.reset();
+            var successMsg = this.querySelector('.oufa-subscribe-success');
+            if (successMsg) successMsg.removeAttribute('hidden');
+          "
+        >
+          <div class="oufa-subscribe-input-wrap">
+            <input
+              type="email"
+              name="email"
+              placeholder="اكتب إيميلك هنا..."
+              autocomplete="email"
+              inputmode="email"
+              maxlength="254"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="برجاء إدخال بريد إلكتروني صحيح"
+              required
+              aria-required="true"
+              class="oufa-subscribe-input"
+            />
+            <button type="submit" class="oufa-btn oufa-btn-primary oufa-subscribe-btn">
+              اشتراك
+            </button>
+          </div>
+          <p class="oufa-subscribe-success" hidden>شكراً لاشتراكك! هيوصلك كل جديد أولاً بأول ✨</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Copyright & English LTR Footer Rule -->
+    <div class="oufa-footer-bottom" dir="ltr">
+      <div class="oufa-footer-bottom-inner">
+        <p class="oufa-copyright">
+          &copy; 2026 OUFA Breakfast Meals. All rights reserved. Zagazig, Egypt.
+        </p>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

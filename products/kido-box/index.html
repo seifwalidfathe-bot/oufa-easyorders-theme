@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بوكس الـ Kido للأطفال | OUFA Breakfast Zagazig</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Demo Navigation Pill Bar */
+    .oufa-preview-bar {
+      background: #3E2328;
+      color: #FFF9F2;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid #F1CC5E;
+    }
+    .oufa-preview-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .oufa-preview-links a {
+      color: #F1CC5E;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(241, 204, 94, 0.15);
+    }
+    .oufa-preview-links a:hover {
+      background: #F1CC5E;
+      color: #3E2328;
+    }
+  </style>
+</head>
+<body>
+  <div class="oufa-preview-bar">
+    <span>✨ معاينة حية لقالب OUFA الرسمي (Easy Orders)</span>
+    <div class="oufa-preview-links">
+      <a href="../../">الرئيسية</a>
+      <a href="../../products/ogs-package">بوكس الـ OG's (95)</a>
+      <a href="../../products/kido-box">بوكس الـ Kido (130)</a>
+      <a href="../../products/oufa-standard-box">بوكس Standard (180)</a>
+      <a href="../../thanks/">صفحة الشكر والديبوزيت</a>
+      <a href="../../invoice/">الفاتورة</a>
+    </div>
+  </div>
+  <!-- OUFA Custom Theme: Header Section -->
+<div class="oufa-header-wrapper" dir="rtl">
+  <!-- Announcement Bar -->
+  
+    <div class="oufa-announcement-bar">
+      <div class="oufa-container oufa-ann-container">
+        <span>الطلب من 6 لـ 9 بالليل • التوصيل من 7 لـ 8 الصبح داخل الزقازيق • تأكيد الحجز بديبوزيت 30% فودافون كاش</span>
+      </div>
+    </div>
+  
+
+  <!-- Main Sticky Header Bar -->
+  <header class="oufa-header" id="eo-header">
+    <div class="oufa-container oufa-header-inner">
+      <!-- Left: Mobile Menu Toggle & Brand Wordmark -->
+      <div class="oufa-header-brand-group">
+        <button
+          type="button"
+          id="eo-menu-btn"
+          class="oufa-hamburger-btn"
+          aria-label="القائمة"
+          aria-expanded="false"
+          aria-controls="oufa-mobile-drawer"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="16" y2="17"></line>
+          </svg>
+        </button>
+
+        <a href="../../" class="oufa-brand-logo" aria-label="OUFA - الصفحة الرئيسية">
+          
+            <span class="oufa-brand-wordmark">OUFA</span>
+          
+        </a>
+
+        <!-- Delivery Pill (Header Badge) -->
+        <div class="oufa-header-pill">
+          <span class="oufa-pill-dot" aria-hidden="true"></span>
+          <span class="oufa-pill-text">توصيل الزقازيق • 7 لـ 8 الصبح</span>
+        </div>
+      </div>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="oufa-desktop-nav" aria-label="التنقل الأساسي">
+        <a href="../../" class="oufa-nav-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-nav-link">منيو البوكسات</a>
+        <a href="#oufa-subscription" class="oufa-nav-link">الاشتراك الأسبوعي</a>
+        <a href="#oufa-bulk" class="oufa-nav-link">باقات الشركات</a>
+        
+          <a href="" class="oufa-nav-link">منيو البوكسات</a>
+        
+          <a href="" class="oufa-nav-link">الاشتراك الأسبوعي</a>
+        
+          <a href="" class="oufa-nav-link">المشروبات الصباحية</a>
+        
+      </nav>
+
+      <!-- Right: Action Icons (Search, Lang, Compare, Wishlist, Cart) -->
+      <div class="oufa-header-actions">
+        <!-- Search Button -->
+        <a href="/search" class="oufa-action-btn search-btn" aria-label="بحث في المنتجات">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <!-- Language Button (Required Element IDs) -->
+        <button
+          type="button"
+          id="header-lang-btn"
+          class="oufa-action-btn lang-btn"
+          aria-label="تغيير اللغة"
+          hidden
+          onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true, detail: { anchor: this } }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        
+
+        <!-- Compare Button (Optional in app, required ID when present) -->
+        <button
+          type="button"
+          class="oufa-action-btn compare-btn"
+          aria-label="المقارنة"
+          style="display:none;"
+          onclick="this.dispatchEvent(new CustomEvent('compare-click', { bubbles: true }));"
+        >
+          <span id="header-compare-count" class="oufa-count-badge" hidden>0</span>
+        </button>
+
+        <!-- Wishlist Link (Required ID when present) -->
+        <a href="/wishlist" class="oufa-action-btn wishlist-btn" aria-label="المفضلة" style="display:none;">
+          <span id="header-wishlist-count" class="oufa-count-badge" hidden>0</span>
+        </a>
+
+        <!-- Cart Button: Dispatches 'cart-click' event -->
+        <button
+          type="button"
+          class="oufa-cart-btn"
+          aria-label="سلة الطلبات"
+          onclick="this.dispatchEvent(new CustomEvent('cart-click', { bubbles: true }));"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="oufa-cart-label">السلة</span>
+          <span id="header-cart-count" class="oufa-cart-badge">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer / Drawer Menu -->
+  <div id="oufa-mobile-drawer" class="oufa-drawer" aria-hidden="true">
+    <div class="oufa-drawer-backdrop" id="eo-drawer-backdrop"></div>
+    <div class="oufa-drawer-panel">
+      <div class="oufa-drawer-header">
+        <span class="oufa-brand-wordmark oufa-brand-wordmark-sm">OUFA</span>
+        <button type="button" class="oufa-drawer-close" id="eo-drawer-close" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="oufa-drawer-order-pill">
+        <span class="oufa-pill-dot" aria-hidden="true"></span>
+        <span>بنستقبل الطلبات يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم، عشان كل بوكس يتجهز فريش الصبح بدري.</span>
+      </div>
+
+      <nav class="oufa-drawer-nav">
+        <a href="../../" class="oufa-drawer-link">الرئيسية</a>
+        <a href="#oufa-boxes" class="oufa-drawer-link">منيو بوكسات الفطار</a>
+        <a href="#oufa-subscription" class="oufa-drawer-link">الاشتراك الأسبوعي (6 بوكسات)</a>
+        <a href="#oufa-bulk" class="oufa-drawer-link">باقات الشركات والمكاتب</a>
+        
+          <a href="" class="oufa-drawer-link">منيو البوكسات</a>
+        
+          <a href="" class="oufa-drawer-link">الاشتراك الأسبوعي</a>
+        
+          <a href="" class="oufa-drawer-link">المشروبات الصباحية</a>
+        
+      </nav>
+
+      
+
+      <button
+        type="button"
+        id="header-lang-mobile"
+        class="oufa-drawer-btn lang-btn"
+        hidden
+        onclick="this.dispatchEvent(new CustomEvent('lang-click', { bubbles: true }));"
+      >
+        تغيير اللغة
+      </button>
+
+      <!-- Drawer Contact & WhatsApp -->
+      <div class="oufa-drawer-footer">
+        
+        <a
+          href="https://wa.me/201276782506"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="oufa-btn oufa-btn-whatsapp oufa-btn-full"
+        >
+          <span>تواصل معنا على واتساب</span>
+        </a>
+
+        <div class="oufa-drawer-social">
+          
+            <a href="https://www.instagram.com/oufa.89" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          
+          
+            <a href="https://www.tiktok.com/@oufa372" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+          
+          
+            <a href="https://www.facebook.com/share/1FP7gQP9gK/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="oufa-pdp-main" style="padding-bottom: 90px;">
+      <!-- OUFA Custom Theme: Breadcrumbs Section -->
+<nav class="oufa-breadcrumbs" aria-label="مسار التصفح" dir="rtl">
+  <div class="oufa-container">
+    <ol class="oufa-breadcrumbs-list">
+      <li class="oufa-breadcrumb-item">
+        <a href="../../" class="oufa-breadcrumb-link">الرئيسية</a>
+        <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+      </li>
+      
+        <li class="oufa-breadcrumb-item">
+          <a href="/collections/breakfast-boxes" class="oufa-breadcrumb-link">بوكسات الفطار</a>
+          <span class="oufa-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+      
+      <li class="oufa-breadcrumb-item active" aria-current="page">
+        <span>بوكس الـ Kido للأطفال</span>
+      </li>
+    </ol>
+  </div>
+</nav>
+
+      <div class="oufa-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 1rem;">
+        <div class="oufa-pdp-gallery-col"><!-- OUFA Custom Theme: Gallery Section -->
+<div class="oufa-gallery-wrap" role="region" aria-label="بوكس الـ Kido للأطفال — معرض صور البوكس" dir="rtl">
+  <!-- Main Display Area -->
+  <div class="oufa-gallery-main" id="oufa-gallery-main">
+    
+      <!-- Clean CSS/SVG Placeholder for Gallery Photo -->
+      <div class="oufa-gallery-placeholder">
+        <div class="oufa-placeholder-kraft-box oufa-placeholder-kraft-lg">
+          <div class="oufa-placeholder-ribbon oufa-placeholder-ribbon-lg" aria-hidden="true"></div>
+          <div class="oufa-placeholder-sticker oufa-placeholder-sticker-lg">
+            <span class="oufa-placeholder-text">OUFA</span>
+          </div>
+        </div>
+        <p class="oufa-placeholder-caption">صورة البوكس الاحترافية قريباً</p>
+      </div>
+    
+  </div>
+
+  <!-- Thumbnails Row (Tabs) -->
+  
+</div>
+</div>
+        <div class="oufa-pdp-info-col"><!-- OUFA Custom Theme: Product Details Section -->
+<div class="oufa-product-details-wrap" dir="rtl">
+  <!-- Eyebrow Badge -->
+  <div class="oufa-pd-badge-row">
+    <span class="oufa-badge oufa-badge-gold">الطلب من 6 لـ 9 بالليل</span>
+    
+      <span class="oufa-badge oufa-badge-primary">للأطفال والمدارس</span>
+    
+  </div>
+
+  <!-- Product Title -->
+  <h1 class="oufa-pd-title">بوكس الـ Kido للأطفال</h1>
+
+  <!-- Price Row -->
+  <div class="oufa-pd-price-row">
+    
+      <span class="oufa-pd-price">130 ج.م</span>
+    
+  </div>
+
+  <!-- Order & Delivery Hint Pill -->
+  <div class="oufa-pd-delivery-hint">
+    <span class="oufa-hint-icon">🛵</span>
+    <span>التسليم في الزقازيق من 7:00 ص لـ 8:00 ص • التوصيل من 20 لـ 40 ج.م حسب المنطقة</span>
+  </div>
+
+  <!-- Box Inclusions & Customization Guide -->
+  <div class="oufa-pd-inclusions-card">
+    <h3 class="oufa-inclusions-title">
+      <span class="oufa-inclusions-icon">✨</span>
+      <span>مشتملات كل بوكس وتخصيص المشروب:</span>
+    </h3>
+    <ul class="oufa-inclusions-list">
+      <li>
+        <strong>فاكهة اليوم طازجة:</strong> مشمولة مجاناً مع كل بوكس.
+      </li>
+      <li>
+        <strong>المشروب المشمول:</strong> تقدر تختار بين آيس كوفي أو عصير فريش بدون أي تكلفة إضافية.
+      </li>
+      <li>
+        <strong>آيس موكا:</strong> إضافة +10 ج.م فقط عند اختيار الآيس موكا.
+      </li>
+      <li>
+        <strong>توفير الاستغناء:</strong> تقدر تطلب البوكس بدون مشروب ويوفر 15 ج.م.
+      </li>
+      
+        <li>
+          <strong>توفير الديزيرت:</strong> متاح في هذا البوكس إمكانية الاستغناء عن الديزيرت وتوفير 15 ج.م إضافية.
+        </li>
+      
+    </ul>
+  </div>
+
+  <!-- Deposit & Payment Hint -->
+  <div class="oufa-pd-deposit-notice">
+    <div class="oufa-deposit-icon">💬</div>
+    <div>
+      <strong>تأكيد الحجز والديبوزيت:</strong>
+      <p>الحجز بيتأكد بتحويل ديبوزيت 30% فودافون كاش (01019463070) والباقي عند استلام البوكس الصبح.</p>
+    </div>
+  </div>
+
+  <!-- Short Description (when is_description_in_details is active) -->
+  
+</div>
+<!-- OUFA Custom Theme: Product Description & Policy Accordion -->
+<div class="oufa-desc-accordion-wrap" dir="rtl">
+  <!-- Description Accordion Item -->
+  
+    <details class="oufa-accordion-item" open>
+      <summary class="oufa-accordion-summary">
+        <span class="oufa-accordion-title">تفاصيل ومكونات البوكس</span>
+        <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="oufa-accordion-panel">
+        <div class="oufa-rich-text product_description leading-relaxed">
+          <p>باكدجينج مخصوص للأطفال + لعبة أطفال هدية + ديزيرت إضافي (3 ساندوتشات لوكس: رومي، جبنة سبريد، لانشون + فاكهة اليوم + درينك).</p>
+        </div>
+      </div>
+    </details>
+  
+
+  <!-- Delivery & Ordering Policy Item -->
+  <details class="oufa-accordion-item">
+    <summary class="oufa-accordion-summary">
+      <span class="oufa-accordion-title">مواعيد الحجز والتسليم في الزقازيق</span>
+      <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+    </summary>
+    <div class="oufa-accordion-panel">
+      <div class="oufa-rich-text">
+        <p><strong>مواعيد فتح الحجز:</strong> يومياً من الساعة 6:00 م حتى 9:00 م قبل يوم التسليم، لتجهيز المكونات طازجة صباحاً.</p>
+        <p><strong>مواعيد التوصيل:</strong> من الساعة 7:00 ص إلى 8:00 ص داخل جميع أنحاء مدينة الزقازيق.</p>
+        <p><strong>تكلفة التوصيل:</strong> من 20 لـ 40 ج.م حسب المنطقة.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- Deposit & Payment Policy Item -->
+  <details class="oufa-accordion-item">
+    <summary class="oufa-accordion-summary">
+      <span class="oufa-accordion-title">طريقة الدفع وتأكيد الحجز (الديبوزيت)</span>
+      <span class="oufa-accordion-chevron" aria-hidden="true">+</span>
+    </summary>
+    <div class="oufa-accordion-panel">
+      <div class="oufa-rich-text">
+        <p>يتم تأكيد الحجز بتحويل ديبوزيت <strong>30%</strong> من قيمة الأوردر عبر محفظة فودافون كاش (<strong>01019463070</strong>).</p>
+        <p>المبلغ المتبقي يتم سداده نقداً عند استلام البوكس من مندوب التوصيل.</p>
+        <p>بعد إتمام الطلب، تظهر لك صفحة التأكيد مع زر مباشر لإرسال سكرين شوت التحويل لفريق أوفا على واتساب.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- Merchant Additional Policies (if passed by storefront) -->
+  
+</div>
+</div>
+      </div>
+      <!-- OUFA Custom Theme: Customer Reviews Section -->
+<section class="oufa-section oufa-reviews-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-reviews-header">
+      <div class="oufa-reviews-titles">
+        <h2 class="oufa-section-title">آراء وتجارب العملاء</h2>
+        
+          <span class="oufa-reviews-rating-summary">
+            ⭐ 5.0 (2 تقييم)
+          </span>
+        
+      </div>
+
+      <button type="button" class="oufa-btn oufa-btn-outline" data-review-open>
+        اكتب تقييمك للبوكس
+      </button>
+    </div>
+
+    
+      <div class="oufa-reviews-grid">
+        
+          <div class="oufa-review-card">
+            <div class="oufa-review-stars" aria-label="5 من 5">
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+            </div>
+            
+              <h3 class="oufa-review-author">عميلة أوفا في الزقازيق</h3>
+            
+            <p class="oufa-review-comment">أحلى وأطعم كرواسون وآيس موكا دوقته بجد، الفيلينج اللي جواه خطير والآيس موكا ريتش موت وباين عليه النضافة وإن الحاجات متعوب عليها.</p>
+            
+          </div>
+        
+          <div class="oufa-review-card">
+            <div class="oufa-review-stars" aria-label="5 من 5">
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+                
+                  <span class="oufa-star oufa-star-filled">★</span>
+                
+              
+            </div>
+            
+              <h3 class="oufa-review-author">@_khlffy_</h3>
+            
+            <p class="oufa-review-comment">نضافة 100% ده طبعاً غير الطعم في حتة تانية. كل حاجة فريش والحاجة واخدة حقها بجد والآيس موكا بووووووم.</p>
+            
+          </div>
+        
+      </div>
+    
+  </div>
+</section>
+
+      <!-- OUFA Custom Theme: Related Products Section -->
+<section class="oufa-section oufa-related-section" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-section-header">
+      <h2 class="oufa-section-title">بوكسات فطار تانية هتعجبك</h2>
+    </div>
+
+    <div class="oufa-products-scroll-track">
+      
+        <div class="oufa-product-scroll-item">
+          <a href="../../products/ogs-package" class="oufa-product-card">
+            <div class="oufa-card-media">
+              
+                <div class="oufa-img-placeholder" aria-label="بوكس فطار OUFA">
+                  <div class="oufa-placeholder-kraft-box">
+                    <div class="oufa-placeholder-ribbon" aria-hidden="true"></div>
+                    <div class="oufa-placeholder-sticker">
+                      <span class="oufa-placeholder-text">OUFA</span>
+                    </div>
+                  </div>
+                  <span class="oufa-placeholder-badge">صورة قريباً</span>
+                </div>
+              
+
+              <button
+                type="button"
+                class="oufa-round-add-btn"
+                aria-label="أضف باكدج الـ OG's للسلة"
+                onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'prod_ogs_95'}}));"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="oufa-card-body">
+              <h3 class="oufa-card-title">باكدج الـ OG's</h3>
+              <div class="oufa-card-price-row">
+                <div class="oufa-price-box">
+                  <span class="oufa-price-current">95 ج.م</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      
+        <div class="oufa-product-scroll-item">
+          <a href="../../products/toasty-box" class="oufa-product-card">
+            <div class="oufa-card-media">
+              
+                <div class="oufa-img-placeholder" aria-label="بوكس فطار OUFA">
+                  <div class="oufa-placeholder-kraft-box">
+                    <div class="oufa-placeholder-ribbon" aria-hidden="true"></div>
+                    <div class="oufa-placeholder-sticker">
+                      <span class="oufa-placeholder-text">OUFA</span>
+                    </div>
+                  </div>
+                  <span class="oufa-placeholder-badge">صورة قريباً</span>
+                </div>
+              
+
+              <button
+                type="button"
+                class="oufa-round-add-btn"
+                aria-label="أضف بوكس الـ Toasty للسلة"
+                onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'prod_toasty_180'}}));"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="oufa-card-body">
+              <h3 class="oufa-card-title">بوكس الـ Toasty</h3>
+              <div class="oufa-card-price-row">
+                <div class="oufa-price-box">
+                  <span class="oufa-price-current">180 ج.م</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      
+        <div class="oufa-product-scroll-item">
+          <a href="../../products/oufa-standard-box" class="oufa-product-card">
+            <div class="oufa-card-media">
+              
+                <div class="oufa-img-placeholder" aria-label="بوكس فطار OUFA">
+                  <div class="oufa-placeholder-kraft-box">
+                    <div class="oufa-placeholder-ribbon" aria-hidden="true"></div>
+                    <div class="oufa-placeholder-sticker">
+                      <span class="oufa-placeholder-text">OUFA</span>
+                    </div>
+                  </div>
+                  <span class="oufa-placeholder-badge">صورة قريباً</span>
+                </div>
+              
+
+              <button
+                type="button"
+                class="oufa-round-add-btn"
+                aria-label="أضف بوكس OUFA Standard للسلة"
+                onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'prod_standard_180'}}));"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="oufa-card-body">
+              <h3 class="oufa-card-title">بوكس OUFA Standard</h3>
+              <div class="oufa-card-price-row">
+                <div class="oufa-price-box">
+                  <span class="oufa-price-current">180 ج.م</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      
+    </div>
+  </div>
+</section>
+
+    </main>
+    <!-- OUFA Custom Theme: Fixed Sticky Buy Button -->
+<div class="oufa-fixed-buy-bar" dir="rtl">
+  <div class="oufa-container oufa-fixed-buy-inner">
+    <!-- Product Info Preview -->
+    <div class="oufa-fixed-buy-info">
+      
+        <div class="oufa-fixed-buy-thumb-placeholder" aria-hidden="true">
+          <span>OUFA</span>
+        </div>
+      
+
+      <div class="oufa-fixed-buy-details">
+        <span class="oufa-fixed-buy-title">بوكس الـ Kido للأطفال</span>
+        <div class="oufa-fixed-buy-price-row">
+          
+            <span class="oufa-fixed-price">130 ج.م</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions: Quantity & Buy Button -->
+    <div class="oufa-fixed-buy-actions">
+      
+        <div class="oufa-qty-stepper" role="group" aria-label="تحديد الكمية">
+          <button
+            type="button"
+            class="oufa-qty-btn"
+            aria-label="إنقاص الكمية"
+            onclick="this.dispatchEvent(new CustomEvent('decrement-quantity', { bubbles: true }));"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <span class="oufa-qty-val" aria-live="polite">1</span>
+          <button
+            type="button"
+            class="oufa-qty-btn"
+            aria-label="زيادة الكمية"
+            
+            onclick="this.dispatchEvent(new CustomEvent('increment-quantity', { bubbles: true }));"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      
+
+      <button
+        type="button"
+        class="oufa-btn oufa-btn-primary oufa-fixed-cta-btn"
+        
+        onclick="this.dispatchEvent(new CustomEvent('buy-now', { bubbles: true }));"
+      >
+        <span>اطلب البوكس دلوقتي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- OUFA Custom Theme: Footer Section -->
+<footer class="oufa-footer" dir="rtl">
+  <div class="oufa-container">
+    <div class="oufa-footer-grid">
+      <!-- Col 1: Brand & Morning Promise -->
+      <div class="oufa-footer-col oufa-footer-brand-col">
+        <a href="../../" class="oufa-footer-logo-link">
+          
+            <span class="oufa-brand-wordmark oufa-brand-wordmark-light">OUFA</span>
+          
+        </a>
+        <p class="oufa-footer-tagline">Ur day starts here • Zagazig, Egypt</p>
+        <p class="oufa-footer-desc">بوكسات فطار متكاملة بالطلب المسبق في الزقازيق. خامات فريش وتغليف راقي بشريطة صفرا يوصلك الصبح أول اليوم.</p>
+
+        <!-- Social Channels -->
+        <div class="oufa-footer-social">
+          
+          
+            <a href="https://www.instagram.com/oufa.89" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Instagram">
+              <span>إنستجرام</span>
+            </a>
+          
+
+          
+          
+            <a href="https://www.tiktok.com/@oufa372" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="TikTok">
+              <span>تيك توك</span>
+            </a>
+          
+
+          
+          
+            <a href="https://www.facebook.com/share/1FP7gQP9gK/" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Facebook">
+              <span>فيسبوك</span>
+            </a>
+          
+
+          
+          
+            <a href="https://linktr.ee/OUFAaaa" target="_blank" rel="noopener noreferrer" class="oufa-social-chip" aria-label="Linktree">
+              <span>Linktree</span>
+            </a>
+          
+        </div>
+      </div>
+
+      <!-- Col 2: Operating & Delivery Notice -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">مواعيد وتفاصيل الخدمة</h3>
+        <ul class="oufa-footer-list">
+          <li>
+            <span class="oufa-list-icon">⏰</span>
+            <div>
+              <strong>مواعيد فتح الحجز:</strong>
+              <p>بنستقبل الطلبات يومياً من 6:00 م إلى 9:00 م قبل يوم التسليم، عشان كل بوكس يتجهز فريش الصبح بدري.</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">🛵</span>
+            <div>
+              <strong>التوصيل الصباحي:</strong>
+              <p>من 7:00 ص إلى 8:00 ص (داخل الزقازيق بالكامل)</p>
+            </div>
+          </li>
+          <li>
+            <span class="oufa-list-icon">💵</span>
+            <div>
+              <strong>مصاريف التوصيل:</strong>
+              <p>من 20 لـ 40 ج.م حسب المنطقة</p>
+            </div>
+          </li>
+          
+        </ul>
+      </div>
+
+      <!-- Col 3: Deposit & Quick Contact -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">الديبوزيت والتأكيد</h3>
+        <p class="oufa-footer-text">الحجز بيتأكد بتحويل ديبوزيت 30% على محفظة فودافون كاش:</p>
+        
+        <div class="oufa-footer-cash-box">
+          <span class="oufa-cash-label">رقم فودافون كاش:</span>
+          <div class="oufa-cash-row">
+            <span class="oufa-cash-num" id="footer-vc-num" dir="ltr">01019463070</span>
+            <button
+              type="button"
+              class="oufa-copy-btn"
+              data-copy-target="#footer-vc-num"
+              aria-label="نسخ رقم فودافون كاش"
+            >
+              نسخ
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="oufa-footer-wa-wrap">
+          <a
+            href="https://wa.me/201276782506"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oufa-btn oufa-btn-whatsapp oufa-btn-sm"
+          >
+            <span>خدمة العملاء على واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 4: Newsletter Subscription (Valid Event footer-subscribe) -->
+      <div class="oufa-footer-col">
+        <h3 class="oufa-footer-heading">عروض الصباح والإضافات الجديدة</h3>
+        <p class="oufa-footer-text">سجّل إيميلك عشان يوصلك منيو الأسبوع وبوكسات المناسبات الصباحية.</p>
+
+        <form
+          class="oufa-subscribe-form"
+          novalidate
+          onsubmit="
+            event.preventDefault();
+            if (!this.checkValidity()) {
+              this.reportValidity();
+              return;
+            }
+            var input = this.elements.email;
+            var email = input && input.value ? String(input.value).trim() : '';
+            this.dispatchEvent(new CustomEvent('footer-subscribe', {
+              bubbles: true,
+              detail: { email: email }
+            }));
+            this.reset();
+            var successMsg = this.querySelector('.oufa-subscribe-success');
+            if (successMsg) successMsg.removeAttribute('hidden');
+          "
+        >
+          <div class="oufa-subscribe-input-wrap">
+            <input
+              type="email"
+              name="email"
+              placeholder="اكتب إيميلك هنا..."
+              autocomplete="email"
+              inputmode="email"
+              maxlength="254"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="برجاء إدخال بريد إلكتروني صحيح"
+              required
+              aria-required="true"
+              class="oufa-subscribe-input"
+            />
+            <button type="submit" class="oufa-btn oufa-btn-primary oufa-subscribe-btn">
+              اشتراك
+            </button>
+          </div>
+          <p class="oufa-subscribe-success" hidden>شكراً لاشتراكك! هيوصلك كل جديد أولاً بأول ✨</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Copyright & English LTR Footer Rule -->
+    <div class="oufa-footer-bottom" dir="ltr">
+      <div class="oufa-footer-bottom-inner">
+        <p class="oufa-copyright">
+          &copy; 2026 OUFA Breakfast Meals. All rights reserved. Zagazig, Egypt.
+        </p>
+        
+          <p class="oufa-powered">Powered by Easy Orders</p>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="../../script.js"></script>
+</body>
+</html>
