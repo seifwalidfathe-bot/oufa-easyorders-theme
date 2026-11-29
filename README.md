@@ -1,5 +1,9 @@
 # دليل ثيم OUFA الرسمي — منصة Easy Orders 🥐☕
 
+> 🌐 **رابط المعاينة الحية المباشرة (Live Demo):**  
+> **[https://seifwalidfathe-bot.github.io/oufa-easyorders-theme/](https://seifwalidfathe-bot.github.io/oufa-easyorders-theme/)**  
+> *(رابط دائم 24/7 شغال مباشرة على الموبايل والكمبيوتر بدون أي انتهاء)*
+
 أهلاً بيك! الدليل ده معمول بالعامية المصرية المبسطة عشان يشرح بالتفصيل إزاي ترفع ثيم **OUFA** على منصة **Easy Orders**، وإزاي تظبط كل الإعدادات والمنتجات من لوحة التحكم (Seller Dashboard) بدون ما تحتاج تعدل حرف واحد في الكود.
 
 ---
