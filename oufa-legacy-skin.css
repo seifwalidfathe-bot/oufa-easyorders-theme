@@ -1,0 +1,257 @@
+/**
+ * OUFA (@oufa.89) - Easy Orders Legacy CSS Skin (Old Themes Method)
+ * Target Themes: Fasty, Default & Sphinx, Nue, Luxify
+ * Upload URL: https://seller.easy-orders.net/#/upload-assets
+ * Inject URL: https://seller.easy-orders.net/#/header-code
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --oufa-bg: #FFF9F2;
+  --oufa-surface: #F9E8D6;
+  --oufa-kraft: #DDA670;
+  --oufa-primary: #B83B6E;
+  --oufa-primary-hover: #9e2f5b;
+  --oufa-secondary: #F1CC5E;
+  --oufa-text: #3E2328;
+  --oufa-text-muted: #6A4B50;
+  --oufa-border: rgba(62, 35, 40, 0.12);
+  --oufa-radius-sm: 8px;
+  --oufa-radius-md: 14px;
+  --oufa-radius-lg: 20px;
+  --oufa-radius-pill: 9999px;
+  --oufa-font: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base resets & typography */
+html, body {
+  background-color: var(--oufa-bg) !important;
+  color: var(--oufa-text) !important;
+  font-family: var(--oufa-font) !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea {
+  font-family: var(--oufa-font) !important;
+}
+
+/* ZERO FAKE URGENCY - Mandatory Security Directive */
+.fake_stock_container,
+.fake_visitors_container,
+.fake_stock_progress,
+.fake_stock_count,
+.fake-counter-container,
+[class*="fake_"],
+[class*="fake-"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Header & Top Announcement */
+.fasty_header,
+.header_container {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid var(--oufa-border) !important;
+}
+
+.fasty_header_top_text {
+  background-color: var(--oufa-surface) !important;
+  color: var(--oufa-text) !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.fasty_header_logo,
+.header_logo {
+  font-weight: 800 !important;
+  color: var(--oufa-primary) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Category cards */
+.default_category_card {
+  background: var(--oufa-surface) !important;
+  border-radius: var(--oufa-radius-md) !important;
+  border: 1px solid var(--oufa-border) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.default_category_card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(62, 35, 40, 0.08) !important;
+}
+
+.default_category_card_name {
+  color: var(--oufa-text) !important;
+  font-weight: 700 !important;
+}
+
+/* Product Cards */
+.fasty_product_card,
+.product_card,
+.category_products_grid_card {
+  background-color: #FFFFFF !important;
+  border: 1px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(62, 35, 40, 0.04) !important;
+  transition: all 0.2s ease !important;
+}
+
+.fasty_product_card:hover,
+.product_card:hover {
+  border-color: var(--oufa-kraft) !important;
+  box-shadow: 0 6px 16px rgba(62, 35, 40, 0.08) !important;
+}
+
+.fasty_product_card_name,
+.product_card_title,
+.product_name {
+  color: var(--oufa-text) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.4 !important;
+}
+
+.fasty_product_card_price,
+.product_card_price,
+.product_price {
+  color: var(--oufa-primary) !important;
+  font-weight: 800 !important;
+  font-size: 1.15rem !important;
+}
+
+/* Primary Action Buttons */
+.fasty_product_card_btn,
+.add_to_cart_btn,
+.checkout_btn,
+.form_checkout_btn,
+.checkout_buy_now,
+.product_form_checkout button {
+  background-color: var(--oufa-primary) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: var(--oufa-radius-pill) !important;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, transform 0.1s ease !important;
+}
+
+.fasty_product_card_btn:hover,
+.add_to_cart_btn:hover,
+.checkout_btn:hover,
+.form_checkout_btn:hover,
+.checkout_buy_now:hover {
+  background-color: var(--oufa-primary-hover) !important;
+  transform: scale(1.01) !important;
+}
+
+/* Quantity controls */
+.quantity_container {
+  border: 1px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-pill) !important;
+  overflow: hidden !important;
+}
+
+.quantity_btn {
+  background: var(--oufa-surface) !important;
+  color: var(--oufa-text) !important;
+  font-weight: 700 !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+}
+
+/* Inputs & Form Elements */
+.global_input,
+.global_textarea,
+.gov_select,
+input[type="text"],
+input[type="tel"],
+select,
+textarea {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-sm) !important;
+  color: var(--oufa-text) !important;
+  font-size: 0.95rem !important;
+  padding: 0.7rem 0.85rem !important;
+  min-height: 44px !important;
+  outline: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.global_input:focus,
+.global_textarea:focus,
+.gov_select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--oufa-primary) !important;
+  box-shadow: 0 0 0 3px rgba(184, 59, 110, 0.12) !important;
+}
+
+/* Checkout & Payment Cards */
+.checkout_container {
+  background: transparent !important;
+}
+
+.checkout_order_summary {
+  background: #FFFFFF !important;
+  border: 1px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-md) !important;
+  padding: 1.25rem !important;
+}
+
+.payment_card {
+  background: var(--oufa-surface) !important;
+  border: 1px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-sm) !important;
+  padding: 0.85rem 1rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.payment_card.active,
+.payment_card:has(input:checked) {
+  border-color: var(--oufa-primary) !important;
+  background: #FFFFFF !important;
+}
+
+/* Thank You & Order Invoice */
+.thanks_container,
+.order_invoice_container {
+  background-color: #FFFFFF !important;
+  border: 1px solid var(--oufa-border) !important;
+  border-radius: var(--oufa-radius-lg) !important;
+  padding: 1.75rem !important;
+  box-shadow: 0 4px 16px rgba(62, 35, 40, 0.06) !important;
+}
+
+/* Footer */
+.default_footer,
+footer {
+  background-color: #FFFFFF !important;
+  border-top: 1px solid var(--oufa-border) !important;
+  color: var(--oufa-text-muted) !important;
+  padding: 2.5rem 1rem 1.5rem !important;
+}
+
+.default_footer_link,
+footer a {
+  color: var(--oufa-text) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+.default_footer_link:hover,
+footer a:hover {
+  color: var(--oufa-primary) !important;
+}
